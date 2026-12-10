@@ -1,0 +1,299 @@
+{
+  "id": "huangpi-lab",
+  "name": "黄陂区人民医院检验科",
+  "hospitalName": "黄陂区人民医院",
+  "dimensions": {
+    "overview": {
+      "title": "黄陂区人民医院检验科简介",
+      "subtitle": "三级甲等综合医院，年收入约10亿",
+      "accountManager": "李超华",
+      "date": "2026.10.8"
+    },
+    "personnel": {
+      "title": "检验科关键人员与职责分工",
+      "badge": "核心团队",
+      "director": {
+        "name": "戴万民",
+        "role": "科室主任",
+        "headline": "负责科室整体方案与发展方针制定",
+        "description": "统筹科室建设方向、重点工作部署与关键事项决策，推动团队目标一致和方案落地。",
+        "tags": ["科室方案", "方针制定"]
+      },
+      "leaders": [
+        {
+          "name": "潘倩主任",
+          "role": "质量负责人",
+          "theme": "blue",
+          "headline": "聚焦 TAT 与结果质量把控",
+          "description": "关注检验全过程时效，推进异常节点分析；把控结果准确性、一致性及质量改进闭环。",
+          "tags": ["TAT 管理", "结果质量"]
+        },
+        {
+          "name": "王洁",
+          "role": "化免组长",
+          "theme": "orange",
+          "headline": "化免仪器使用与服务计划对接",
+          "description": "对接仪器使用中的问题处理，协同服务响应；负责校准计划、维护安排等事项沟通。",
+          "tags": ["仪器问题", "校准计划"]
+        },
+        {
+          "name": "熊伟",
+          "role": "临检组长",
+          "theme": "purple",
+          "headline": "统筹临检工作事项对接",
+          "description": "承接临检组日常工作沟通与事项协调，推动问题反馈、任务衔接和执行落地。",
+          "tags": ["临检事项", "工作协调"]
+        }
+      ],
+      "coordination": "协同机制：主任定方向｜质量负责人守标准与时效｜专业组长承接设备与日常工作，形成“决策－质量－执行”闭环",
+      "footnote": "人员与职责信息来源：用户提供"
+    },
+    "business": {
+      "title": "检验业务体量、开展项目与竞争格局一页总览",
+      "badge": "年产出约 400 万",
+      "volume": {
+        "unit": "万测试",
+        "items": [
+          { "label": "免疫", "value": 180, "color": "red" },
+          { "label": "血球", "value": 90, "color": "purple" },
+          { "label": "凝血", "value": 70, "color": "orange" },
+          { "label": "生化", "value": 60, "color": "blue" }
+        ],
+        "observation": "免疫为最大业务板块，占四类检测量约 45%；血球与凝血构成稳定基本盘。",
+        "opportunity": "机会点：围绕高体量免疫项目与流水线整合，形成差异化替换路径"
+      },
+      "projects": [
+        {
+          "category": "免疫",
+          "theme": "red",
+          "lines": ["肿标｜心标｜激素｜甲功", "传染病｜少量肝纤"]
+        },
+        {
+          "category": "生化",
+          "theme": "blue",
+          "lines": ["离子｜血脂｜特种蛋白", "迈瑞通用试剂 + 三方试剂"]
+        },
+        { "category": "凝血", "theme": "orange", "lines": ["凝血 7 项"] },
+        { "category": "血球", "theme": "purple", "lines": ["血常规｜CRP｜SAA"] }
+      ],
+      "mindrayMatrix": {
+        "note": "具体设备型号/数量未在本轮信息中列明，建议补充后替换本区域",
+        "items": [
+          { "label": "血球", "text": "CBC / CRP / SAA" },
+          { "label": "免疫", "text": "肿标 · 心标 · 激素等" },
+          { "label": "生化", "text": "常规 + 三方试剂" },
+          { "label": "凝血", "text": "凝血 7 项" }
+        ]
+      },
+      "competitors": {
+        "focus": "流水线整合能力｜免疫菜单覆盖｜试剂开放性｜存量设备替换成本",
+        "items": [
+          {
+            "category": "生化免疫流水线",
+            "highlight": true,
+            "brand": "奥森多",
+            "model": "VITROS® 5600  +  VITROS® 4600"
+          },
+          {
+            "category": "免疫分析",
+            "brand": "迈克 i3000",
+            "model": "× 2 台"
+          },
+          {
+            "category": "凝血分析",
+            "brand": "赛科希德 SF-8200",
+            "model": "× 2 台"
+          }
+        ]
+      }
+    },
+    "equipment": {
+      "title": "迈瑞设备现状一页总览",
+      "badge": "设备总量 26台",
+      "summary": [
+        { "label": "血球设备", "count": 16, "percent": "61%", "theme": "red" },
+        { "label": "免疫设备", "count": 5, "percent": "19%", "theme": "purple" },
+        { "label": "生化设备", "count": 4, "percent": "15%", "theme": "blue" },
+        { "label": "凝血设备", "count": 1, "percent": "4%", "theme": "orange" }
+      ],
+      "activation": { "inUse": 14, "idle": 12 },
+      "models": [
+        {
+          "category": "血球",
+          "count": "16 台",
+          "theme": "red",
+          "text": "BC-6000Plus ×1｜BC-6800Plus ×4｜BC-7500[NR] CS ×2｜BC-760[R] CS ×2\nMC-80 ×2｜SC-120 ×2｜CAL 8000 ×2｜BriCyte E6 ×1"
+        },
+        {
+          "category": "免疫",
+          "count": "5台",
+          "theme": "purple",
+          "text": "CL-8000i ×3｜CL-8000iM2 ×1"
+        },
+        {
+          "category": "生化",
+          "count": "4台",
+          "theme": "blue",
+          "text": "BS-2800M ×4"
+        },
+        {
+          "category": "凝血",
+          "count": "1 台",
+          "theme": "orange",
+          "text": "CX-9010 ×1"
+        }
+      ],
+      "locations": [
+        { "name": "新院区二楼", "count": 20 },
+        { "name": "盘龙城院区一楼", "count": 4 },
+        { "name": "4楼输血科", "count": 2 }
+      ],
+      "statusNote": "未启用设备集中于新院区二楼（6台）及4楼输血科（2台），主要涉及血球与免疫平台。",
+      "profile": "设备画像：2024年集中扩容明显｜血球平台占主导｜新院区二楼为核心阵地｜8台未启用设备需持续跟踪启用与服务计划",
+      "footnote": "统计基于用户提供设备台账；安装日期范围：2020/03/23－2024/10/29"
+    },
+    "tat": {
+      "title": "MT8000高峰期TAT问题处理与扩容进展",
+      "badge": "目标：缩短门诊 TAT",
+      "problem": {
+        "headline": "上午标本集中进入 MT8000，门诊标本中午前未能及时出结果",
+        "detail": "高峰期样本调度、项目分布与结果审核能力不足，导致老师下班时间受到影响。",
+        "tags": ["标本高峰集中", "门诊TAT延长", "人工审核拥堵"]
+      },
+      "causes": [
+        {
+          "index": 1,
+          "title": "样本调度",
+          "text": "门诊优先与急诊快速入口未充分发挥，高峰样本启动不够快",
+          "theme": "red"
+        },
+        {
+          "index": 2,
+          "title": "项目负载",
+          "text": "BS-2800M2两模块、4个反应圈项目分布不均",
+          "theme": "orange"
+        },
+        {
+          "index": 3,
+          "title": "试剂管理",
+          "text": "无条码及三方试剂增加装载、报警和交叉污染管控难度",
+          "theme": "blue"
+        },
+        {
+          "index": 4,
+          "title": "审核瓶颈",
+          "text": "短时大量结果集中产生，人工审核与人力配置存在矛盾",
+          "theme": "purple"
+        }
+      ],
+      "coreConflict": "核心矛盾：高峰负载 > 当前流程吞吐",
+      "measures": [
+        {
+          "id": "4.1",
+          "title": "优化MT8000样本调度",
+          "text": "开启门诊优先；升级至EBJ742版本；急诊标本由单机上样模块进入，快速启动测试。",
+          "theme": "red"
+        },
+        {
+          "id": "4.2",
+          "title": "均衡BS-2800M2项目分布",
+          "text": "分析测试量与组合，将项目均匀分配至两模块4个反应圈；重新校准、质控并持续观察调整。",
+          "theme": "orange"
+        },
+        {
+          "id": "4.3",
+          "title": "推进条码试剂切换",
+          "text": "简化装载并启用试剂信息与曲线异常报警；利用交叉污染参数降低三方GLU对肌酐的干扰风险。",
+          "theme": "blue"
+        },
+        {
+          "id": "4.4",
+          "title": "逐步开启自动审核",
+          "text": "待主要项目切换至迈瑞条码包装后分步启用，缓解集中审核与人力不足矛盾。",
+          "theme": "purple"
+        }
+      ],
+      "progress": [
+        {
+          "status": "已完成",
+          "theme": "green",
+          "text": "完成BS-2800M2两模块、4个反应圈项目重新分布"
+        },
+        {
+          "status": "推进中",
+          "theme": "orange",
+          "text": "与经销商沟通追加两个模块，并同步升级冰箱"
+        },
+        {
+          "status": "方案中",
+          "theme": "blue",
+          "text": "与科室沟通装机进场流程及水电改造点位实施方案"
+        },
+        {
+          "status": "待实施",
+          "theme": "pink",
+          "text": "设备已下单、即将发货；待科室流程完成后进场安装"
+        }
+      ],
+      "path": "处理路径：调度逻辑优化 → 生化负载均衡 → 条码试剂标准化 → 自动审核提效 → 追加模块扩容",
+      "footnote": "问题、措施及进度信息来源：用户提供"
+    },
+    "manager": {
+      "name": "李超华",
+      "subtitle": "黄陂区人民医院客户经理｜武汉市客户经理",
+      "career": [
+        {
+          "period": "2022.07–2023.12",
+          "title": "生化接口人 / 鄂西北工程师",
+          "subtitle": "技术服务与区域支持",
+          "theme": "blue"
+        },
+        {
+          "period": "2024",
+          "title": "鄂西北客户经理",
+          "subtitle": "3人组组长",
+          "theme": "orange"
+        },
+        {
+          "period": "2025至今",
+          "title": "武汉市客户经理",
+          "subtitle": "VIP2客户与区域管理",
+          "theme": "red"
+        }
+      ],
+      "management": [
+        {
+          "index": "01",
+          "title": "鄂西北区域管理",
+          "text": "担任3人组组长，负责区域客户管理及资源协调，为5家双大客户制定年度服务计划。",
+          "theme": "orange"
+        },
+        {
+          "index": "02",
+          "title": "武汉VIP客户经营",
+          "text": "负责6家VIP2客户，收集需求并输出“一院一策”，改善质量指标。",
+          "theme": "red"
+        },
+        {
+          "index": "03",
+          "title": "服务标杆建设",
+          "text": "协调武汉区域客户工作，通过直服打造服务标杆，提升迈瑞整体满意度。",
+          "theme": "blue"
+        }
+      ],
+      "delivery": {
+        "highlight": "8条 MT8000 流水线",
+        "label": "项目经理交付",
+        "hospitals": ["武汉肺科", "新康监狱", "黄陂中医", "潜江中医", "武汉六医", "长航医院"],
+        "keywords": "方案协调｜资源组织｜装机交付｜持续运营"
+      },
+      "qualifications": {
+        "service": "生化高端｜免疫高端｜血球流水线｜凝血CX系列\nM6000｜MT8000｜IT能力初级认证",
+        "certification": "运营型客户经理认证｜TLA中级项目经理认证",
+        "honors": "新员工优秀学员｜临检培训第一名\n天门一医呼叫中心优秀表彰\n2024季度大练兵化免内部第一名"
+      },
+      "profile": "能力画像：懂产品与服务｜能经营重点客户｜能协调区域资源｜具备大型流水线项目交付经验",
+      "footnote": "履历、资质及荣誉信息来源：用户提供"
+    }
+  }
+}

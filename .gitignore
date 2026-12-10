@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+dist/
+bin/
+*.log
+.DS_Store
+.env
+.env.*
+apps/frontend/.next/
+apps/backend/bin/
