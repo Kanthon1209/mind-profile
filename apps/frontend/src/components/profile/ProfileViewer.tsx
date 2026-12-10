@@ -7,6 +7,7 @@ import { EquipmentSlide } from "@/components/dimensions/EquipmentSlide";
 import { ManagerSlide } from "@/components/dimensions/ManagerSlide";
 import { PersonnelSlide } from "@/components/dimensions/PersonnelSlide";
 import { TATSlide } from "@/components/dimensions/TATSlide";
+import { CreateCustomerPortraitPill } from "@/components/profile/CreateCustomerPortraitOverlay";
 import { CustomerSelectFloating } from "@/components/profile/CustomerSelectFloating";
 import { DimensionEditOverlay } from "@/components/profile/DimensionEditOverlay";
 import { PortraitStackProvider } from "@/components/profile/PortraitStackContext";
@@ -76,7 +77,12 @@ function renderSlide(
         <PersonnelSlide
           hospitalName={hospitalName}
           data={dimensions.personnel}
-          overlay={<CustomerSelectFloating currentId={profile.id} />}
+          overlay={
+            <div className="flex flex-col items-start gap-2">
+              <CustomerSelectFloating currentId={profile.id} />
+              <CreateCustomerPortraitPill />
+            </div>
+          }
         />
       );
     case "business":
