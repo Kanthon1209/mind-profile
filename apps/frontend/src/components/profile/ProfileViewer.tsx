@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 
 import { BusinessSlide } from "@/components/dimensions/BusinessSlide";
 import { EquipmentSlide } from "@/components/dimensions/EquipmentSlide";
-import { ManagerSlide } from "@/components/dimensions/ManagerSlide";
 import { PersonnelSlide } from "@/components/dimensions/PersonnelSlide";
 import { TATSlide } from "@/components/dimensions/TATSlide";
 import { CreateCustomerPortraitPill } from "@/components/profile/CreateCustomerPortraitOverlay";
@@ -119,8 +118,6 @@ function renderSlide(
       );
     case "tat":
       return <TATSlide hospitalName={hospitalName} data={dimensions.tat} />;
-    case "manager":
-      return <ManagerSlide data={dimensions.manager} />;
     default:
       return null;
   }
