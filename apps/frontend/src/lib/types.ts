@@ -42,6 +42,19 @@ export interface LeaderCard extends PersonnelCard {
   theme: ThemeColor;
 }
 
+export interface BusinessLabels {
+  volumeIndex: string;
+  volumeTitle: string;
+  volumePrefix: string;
+  projectsIndex: string;
+  projectsTitle: string;
+  matrixIndex: string;
+  matrixTitle: string;
+  competitorsIndex: string;
+  competitorsTitle: string;
+  focusLabel: string;
+}
+
 export interface BusinessDimension {
   title: string;
   badge: string;
@@ -60,6 +73,8 @@ export interface BusinessDimension {
     focus: string;
     items: CompetitorItem[];
   };
+  /** Section headings that are not stored on older profiles. */
+  labels?: BusinessLabels;
 }
 
 export interface VolumeItem {
@@ -81,16 +96,35 @@ export interface CompetitorItem {
   model: string;
 }
 
+export interface EquipmentLabels {
+  activationTitle: string;
+  inUseLabel: string;
+  idleLabel: string;
+  modelsIndex: string;
+  modelsTitle: string;
+  locationsIndex: string;
+  locationsTitle: string;
+  statusTitle: string;
+}
+
+export interface EquipmentLocation {
+  name: string;
+  count: number;
+  /** Unit shown after the count. Missing values display as 台. */
+  suffix?: string;
+}
+
 export interface EquipmentDimension {
   title: string;
   badge: string;
   summary: EquipmentStat[];
   activation: { inUse: number; idle: number };
   models: EquipmentModel[];
-  locations: { name: string; count: number }[];
+  locations: EquipmentLocation[];
   statusNote: string;
   profile: string;
   footnote: string;
+  labels?: EquipmentLabels;
 }
 
 export interface EquipmentStat {
@@ -107,6 +141,17 @@ export interface EquipmentModel {
   text: string;
 }
 
+export interface TATLabels {
+  problemIndex: string;
+  problemTitle: string;
+  causesIndex: string;
+  causesTitle: string;
+  measuresIndex: string;
+  measuresTitle: string;
+  progressIndex: string;
+  progressTitle: string;
+}
+
 export interface TATDimension {
   title: string;
   badge: string;
@@ -121,6 +166,7 @@ export interface TATDimension {
   progress: TATProgress[];
   path: string;
   footnote: string;
+  labels?: TATLabels;
 }
 
 export interface TATCause {

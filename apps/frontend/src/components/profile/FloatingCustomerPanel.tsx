@@ -20,10 +20,12 @@ export function FloatingCustomerPanel({
   currentId,
   currentName,
   currentHospital,
+  onEditName,
 }: {
   currentId: string;
   currentName: string;
   currentHospital: string;
+  onEditName?: () => void;
 }) {
   const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
@@ -167,7 +169,16 @@ export function FloatingCustomerPanel({
             })}
           </ul>
 
-          <div className="px-3 pb-3 pt-1.5">
+          <div className="space-y-1.5 px-3 pb-3 pt-1.5">
+            {onEditName ? (
+              <button
+                type="button"
+                onClick={onEditName}
+                className="flex h-9 w-full items-center justify-center rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-800 transition hover:bg-slate-50"
+              >
+                编辑名称
+              </button>
+            ) : null}
             <button
               type="button"
               onClick={() => setAdding(true)}

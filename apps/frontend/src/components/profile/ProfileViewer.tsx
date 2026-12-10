@@ -1,13 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { BusinessSlide } from "@/components/dimensions/BusinessSlide";
 import { EquipmentSlide } from "@/components/dimensions/EquipmentSlide";
 import { PersonnelSlide } from "@/components/dimensions/PersonnelSlide";
 import { TATSlide } from "@/components/dimensions/TATSlide";
+import { CustomerBasicInfoOverlay } from "@/components/profile/CustomerBasicInfoOverlay";
 import { DimensionEditOverlay } from "@/components/profile/DimensionEditOverlay";
 import { FloatingCustomerPanel } from "@/components/profile/FloatingCustomerPanel";
+import {
+  InlineEditProvider,
+  SaveChangesRail,
+  useInlineEdit,
+} from "@/components/profile/InlineEditContext";
 import { PortraitStackProvider } from "@/components/profile/PortraitStackContext";
 import {
   PORTRAIT_DIMENSION_ORDER,
@@ -20,21 +26,26 @@ export function ProfileViewer({
 }: {
   profile: CustomerProfileResponse;
 }) {
-  const [profile, setProfile] = useState(initialProfile);
-  const [editing, setEditing] = useState<PortraitDimensionKey | null>(null);
+  return (
+    <InlineEditProvider initial={initialProfile}>
+      <PortraitBody />
+    </InlineEditProvider>
+  );
+}
 
-  useEffect(() => {
-    setProfile(initialProfile);
-    setEditing(null);
-  }, [initialProfile]);
+function PortraitBody() {
+  const { draft, adopt } = useInlineEdit();
+  const [editing, setEditing] = useState<PortraitDimensionKey | null>(null);
+  const [editingBasicInfo, setEditingBasicInfo] = useState(false);
 
   return (
     <PortraitStackProvider>
       <div className="min-h-screen bg-slate-100">
         <FloatingCustomerPanel
-          currentId={profile.id}
-          currentName={profile.name}
-          currentHospital={profile.hospitalName}
+          currentId={draft.id}
+          currentName={draft.name}
+          currentHospital={draft.hospitalName}
+          onEditName={() => setEditingBasicInfo(true)}
         />
         <main className="flex w-full flex-col">
           {PORTRAIT_DIMENSION_ORDER.map((key) => (
@@ -45,7 +56,7 @@ export function ProfileViewer({
               className="relative flex w-full shrink-0 justify-center"
             >
               <div className="relative w-full max-w-7xl shrink-0">
-                {renderSlide(key, profile)}
+                {renderSlide(key, draft)}
                 <button
                   type="button"
                   onClick={() => setEditing(key)}
@@ -59,12 +70,22 @@ export function ProfileViewer({
         </main>
       </div>
 
+      <SaveChangesRail hidden={editing !== null || editingBasicInfo} />
+
+      {editingBasicInfo ? (
+        <CustomerBasicInfoOverlay
+          profile={draft}
+          onClose={() => setEditingBasicInfo(false)}
+          onSaved={adopt}
+        />
+      ) : null}
+
       {editing ? (
         <DimensionEditOverlay
           dimension={editing}
-          profile={profile}
+          profile={draft}
           onClose={() => setEditing(null)}
-          onSaved={setProfile}
+          onSaved={adopt}
         />
       ) : null}
     </PortraitStackProvider>
@@ -75,25 +96,16 @@ function renderSlide(
   key: PortraitDimensionKey,
   profile: CustomerProfileResponse,
 ) {
-  const { dimensions, hospitalName } = profile;
+  const { dimensions } = profile;
   switch (key) {
     case "personnel":
-      return (
-        <PersonnelSlide
-          hospitalName={hospitalName}
-          data={dimensions.personnel}
-        />
-      );
+      return <PersonnelSlide data={dimensions.personnel} />;
     case "business":
-      return (
-        <BusinessSlide hospitalName={hospitalName} data={dimensions.business} />
-      );
+      return <BusinessSlide data={dimensions.business} />;
     case "equipment":
-      return (
-        <EquipmentSlide hospitalName={hospitalName} data={dimensions.equipment} />
-      );
+      return <EquipmentSlide data={dimensions.equipment} />;
     case "tat":
-      return <TATSlide hospitalName={hospitalName} data={dimensions.tat} />;
+      return <TATSlide data={dimensions.tat} />;
     default:
       return null;
   }
