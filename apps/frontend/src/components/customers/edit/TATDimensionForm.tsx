@@ -22,27 +22,27 @@ export function TATDimensionForm({
   return (
     <div className="space-y-4">
       <div className="grid gap-3 md:grid-cols-2">
-        <TextField label="Slide title" value={value.title} onChange={(title) => onChange({ ...value, title })} />
-        <TextField label="Goal badge" value={value.badge} onChange={(badge) => onChange({ ...value, badge })} />
+        <TextField label="幻灯片标题" value={value.title} onChange={(title) => onChange({ ...value, title })} />
+        <TextField label="目标徽章" value={value.badge} onChange={(badge) => onChange({ ...value, badge })} />
       </div>
 
-      <FieldGroup title="Current problem">
+      <FieldGroup title="当前问题">
         <TextField
-          label="Headline"
+          label="问题标题"
           value={value.problem.headline}
           onChange={(headline) =>
             onChange({ ...value, problem: { ...value.problem, headline } })
           }
         />
         <TextAreaField
-          label="Detail"
+          label="问题说明"
           value={value.problem.detail}
           onChange={(detail) =>
             onChange({ ...value, problem: { ...value.problem, detail } })
           }
         />
         <TagsField
-          label="Problem tags"
+          label="问题标签"
           tags={value.problem.tags}
           onChange={(tags) =>
             onChange({ ...value, problem: { ...value.problem, tags } })
@@ -50,17 +50,17 @@ export function TATDimensionForm({
         />
       </FieldGroup>
 
-      <FieldGroup title="Root-cause analysis">
+      <FieldGroup title="原因研判">
         {value.causes.map((cause, i) => (
           <RowCard
             key={i}
-            title={`Cause ${i + 1}`}
+            title={`原因 ${i + 1}`}
             onRemove={() =>
               onChange({ ...value, causes: value.causes.filter((_, j) => j !== i) })
             }
           >
             <NumberField
-              label="Index"
+              label="序号"
               value={cause.index}
               onChange={(index) => {
                 const causes = [...value.causes];
@@ -69,7 +69,7 @@ export function TATDimensionForm({
               }}
             />
             <TextField
-              label="Title"
+              label="标题"
               value={cause.title}
               onChange={(title) => {
                 const causes = [...value.causes];
@@ -78,7 +78,7 @@ export function TATDimensionForm({
               }}
             />
             <ThemeSelect
-              label="Theme"
+              label="主题色"
               value={cause.theme}
               onChange={(theme) => {
                 const causes = [...value.causes];
@@ -88,7 +88,7 @@ export function TATDimensionForm({
             />
             <div className="md:col-span-2">
               <TextAreaField
-                label="Description"
+                label="说明"
                 value={cause.text}
                 onChange={(text) => {
                   const causes = [...value.causes];
@@ -100,7 +100,7 @@ export function TATDimensionForm({
           </RowCard>
         ))}
         <AddRowButton
-          label="Add cause"
+          label="添加原因"
           onClick={() =>
             onChange({
               ...value,
@@ -112,23 +112,23 @@ export function TATDimensionForm({
           }
         />
         <TextField
-          label="Core conflict"
+          label="核心矛盾"
           value={value.coreConflict}
           onChange={(coreConflict) => onChange({ ...value, coreConflict })}
         />
       </FieldGroup>
 
-      <FieldGroup title="Optimization measures">
+      <FieldGroup title="优化措施">
         {value.measures.map((measure, i) => (
           <RowCard
             key={i}
-            title={`Measure ${measure.id || i + 1}`}
+            title={`措施 ${measure.id || i + 1}`}
             onRemove={() =>
               onChange({ ...value, measures: value.measures.filter((_, j) => j !== i) })
             }
           >
             <TextField
-              label="ID (e.g. 4.1)"
+              label="编号（如 4.1）"
               value={measure.id}
               onChange={(id) => {
                 const measures = [...value.measures];
@@ -137,7 +137,7 @@ export function TATDimensionForm({
               }}
             />
             <ThemeSelect
-              label="Theme"
+              label="主题色"
               value={measure.theme}
               onChange={(theme) => {
                 const measures = [...value.measures];
@@ -146,7 +146,7 @@ export function TATDimensionForm({
               }}
             />
             <TextField
-              label="Title"
+              label="标题"
               value={measure.title}
               onChange={(title) => {
                 const measures = [...value.measures];
@@ -156,7 +156,7 @@ export function TATDimensionForm({
             />
             <div className="md:col-span-2">
               <TextAreaField
-                label="Description"
+                label="说明"
                 value={measure.text}
                 onChange={(text) => {
                   const measures = [...value.measures];
@@ -168,7 +168,7 @@ export function TATDimensionForm({
           </RowCard>
         ))}
         <AddRowButton
-          label="Add measure"
+          label="添加措施"
           onClick={() =>
             onChange({
               ...value,
@@ -181,17 +181,17 @@ export function TATDimensionForm({
         />
       </FieldGroup>
 
-      <FieldGroup title="Progress timeline">
+      <FieldGroup title="当前进度">
         {value.progress.map((step, i) => (
           <RowCard
             key={i}
-            title={`Progress ${i + 1}`}
+            title={`进度 ${i + 1}`}
             onRemove={() =>
               onChange({ ...value, progress: value.progress.filter((_, j) => j !== i) })
             }
           >
             <TextField
-              label="Status label"
+              label="状态"
               value={step.status}
               onChange={(status) => {
                 const progress = [...value.progress];
@@ -200,7 +200,7 @@ export function TATDimensionForm({
               }}
             />
             <ThemeSelect
-              label="Theme"
+              label="主题色"
               value={step.theme}
               onChange={(theme) => {
                 const progress = [...value.progress];
@@ -210,7 +210,7 @@ export function TATDimensionForm({
             />
             <div className="md:col-span-2">
               <TextAreaField
-                label="Description"
+                label="说明"
                 value={step.text}
                 onChange={(text) => {
                   const progress = [...value.progress];
@@ -222,7 +222,7 @@ export function TATDimensionForm({
           </RowCard>
         ))}
         <AddRowButton
-          label="Add progress step"
+          label="添加进度"
           onClick={() =>
             onChange({
               ...value,
@@ -233,12 +233,12 @@ export function TATDimensionForm({
       </FieldGroup>
 
       <TextAreaField
-        label="Processing path (footer)"
+        label="处理路径（底栏）"
         value={value.path}
         onChange={(path) => onChange({ ...value, path })}
       />
       <TextField
-        label="Footnote"
+        label="脚注"
         value={value.footnote}
         onChange={(footnote) => onChange({ ...value, footnote })}
       />

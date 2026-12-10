@@ -22,13 +22,13 @@ export function BusinessDimensionForm({
   return (
     <div className="space-y-4">
       <div className="grid gap-3 md:grid-cols-2">
-        <TextField label="Slide title" value={value.title} onChange={(title) => onChange({ ...value, title })} />
-        <TextField label="Top-right badge" value={value.badge} onChange={(badge) => onChange({ ...value, badge })} />
+        <TextField label="幻灯片标题" value={value.title} onChange={(title) => onChange({ ...value, title })} />
+        <TextField label="右上角徽章" value={value.badge} onChange={(badge) => onChange({ ...value, badge })} />
       </div>
 
-      <FieldGroup title="Annual volume (bar chart)">
+      <FieldGroup title="年度业务体量（柱状图）">
         <TextField
-          label="Unit label"
+          label="单位"
           value={value.volume.unit}
           onChange={(unit) =>
             onChange({ ...value, volume: { ...value.volume, unit } })
@@ -37,7 +37,7 @@ export function BusinessDimensionForm({
         {value.volume.items.map((item, i) => (
           <RowCard
             key={i}
-            title={`Volume row ${i + 1}`}
+            title={`体量行 ${i + 1}`}
             onRemove={() =>
               onChange({
                 ...value,
@@ -49,7 +49,7 @@ export function BusinessDimensionForm({
             }
           >
             <TextField
-              label="Category"
+              label="类别"
               value={item.label}
               onChange={(label) => {
                 const items = [...value.volume.items];
@@ -58,7 +58,7 @@ export function BusinessDimensionForm({
               }}
             />
             <NumberField
-              label="Value"
+              label="数值"
               value={item.value}
               onChange={(n) => {
                 const items = [...value.volume.items];
@@ -67,7 +67,7 @@ export function BusinessDimensionForm({
               }}
             />
             <ThemeSelect
-              label="Bar color"
+              label="柱条颜色"
               value={item.color}
               onChange={(color) => {
                 const items = [...value.volume.items];
@@ -78,7 +78,7 @@ export function BusinessDimensionForm({
           </RowCard>
         ))}
         <AddRowButton
-          label="Add volume row"
+          label="添加体量行"
           onClick={() =>
             onChange({
               ...value,
@@ -90,14 +90,14 @@ export function BusinessDimensionForm({
           }
         />
         <TextAreaField
-          label="Observation"
+          label="结构观察"
           value={value.volume.observation}
           onChange={(observation) =>
             onChange({ ...value, volume: { ...value.volume, observation } })
           }
         />
         <TextAreaField
-          label="Opportunity callout"
+          label="机会点"
           value={value.volume.opportunity}
           onChange={(opportunity) =>
             onChange({ ...value, volume: { ...value.volume, opportunity } })
@@ -105,11 +105,11 @@ export function BusinessDimensionForm({
         />
       </FieldGroup>
 
-      <FieldGroup title="Projects / packages">
+      <FieldGroup title="已开展项目 / 套餐">
         {value.projects.map((project, i) => (
           <RowCard
             key={i}
-            title={`Project ${i + 1}`}
+            title={`项目 ${i + 1}`}
             onRemove={() =>
               onChange({
                 ...value,
@@ -118,7 +118,7 @@ export function BusinessDimensionForm({
             }
           >
             <TextField
-              label="Category"
+              label="类别"
               value={project.category}
               onChange={(category) => {
                 const projects = [...value.projects];
@@ -127,7 +127,7 @@ export function BusinessDimensionForm({
               }}
             />
             <ThemeSelect
-              label="Theme"
+              label="主题色"
               value={project.theme}
               onChange={(theme) => {
                 const projects = [...value.projects];
@@ -137,9 +137,9 @@ export function BusinessDimensionForm({
             />
             <div className="md:col-span-2">
               <StringListField
-                label="Content lines"
+                label="内容行"
                 items={project.lines}
-                itemLabel="line"
+                itemLabel="行"
                 onChange={(lines) => {
                   const projects = [...value.projects];
                   projects[i] = { ...project, lines };
@@ -150,7 +150,7 @@ export function BusinessDimensionForm({
           </RowCard>
         ))}
         <AddRowButton
-          label="Add project block"
+          label="添加项目块"
           onClick={() =>
             onChange({
               ...value,
@@ -160,9 +160,9 @@ export function BusinessDimensionForm({
         />
       </FieldGroup>
 
-      <FieldGroup title="Mindray equipment matrix">
+      <FieldGroup title="迈瑞设备矩阵">
         <TextAreaField
-          label="Note"
+          label="备注"
           value={value.mindrayMatrix.note}
           onChange={(note) =>
             onChange({ ...value, mindrayMatrix: { ...value.mindrayMatrix, note } })
@@ -171,7 +171,7 @@ export function BusinessDimensionForm({
         {value.mindrayMatrix.items.map((item, i) => (
           <RowCard
             key={i}
-            title={`Matrix ${i + 1}`}
+            title={`矩阵项 ${i + 1}`}
             onRemove={() =>
               onChange({
                 ...value,
@@ -183,7 +183,7 @@ export function BusinessDimensionForm({
             }
           >
             <TextField
-              label="Label"
+              label="标签"
               value={item.label}
               onChange={(label) => {
                 const items = [...value.mindrayMatrix.items];
@@ -192,7 +192,7 @@ export function BusinessDimensionForm({
               }}
             />
             <TextField
-              label="Text"
+              label="文案"
               value={item.text}
               onChange={(text) => {
                 const items = [...value.mindrayMatrix.items];
@@ -203,7 +203,7 @@ export function BusinessDimensionForm({
           </RowCard>
         ))}
         <AddRowButton
-          label="Add matrix item"
+          label="添加矩阵项"
           onClick={() =>
             onChange({
               ...value,
@@ -216,9 +216,9 @@ export function BusinessDimensionForm({
         />
       </FieldGroup>
 
-      <FieldGroup title="Competitor landscape">
+      <FieldGroup title="竞品设备格局">
         <TextField
-          label="Competition focus"
+          label="竞争焦点"
           value={value.competitors.focus}
           onChange={(focus) =>
             onChange({ ...value, competitors: { ...value.competitors, focus } })
@@ -227,7 +227,7 @@ export function BusinessDimensionForm({
         {value.competitors.items.map((item, i) => (
           <RowCard
             key={i}
-            title={`Competitor ${i + 1}`}
+            title={`竞品 ${i + 1}`}
             onRemove={() =>
               onChange({
                 ...value,
@@ -239,7 +239,7 @@ export function BusinessDimensionForm({
             }
           >
             <TextField
-              label="Category"
+              label="类别"
               value={item.category}
               onChange={(category) => {
                 const items = [...value.competitors.items];
@@ -248,7 +248,7 @@ export function BusinessDimensionForm({
               }}
             />
             <TextField
-              label="Brand"
+              label="品牌"
               value={item.brand}
               onChange={(brand) => {
                 const items = [...value.competitors.items];
@@ -257,7 +257,7 @@ export function BusinessDimensionForm({
               }}
             />
             <TextField
-              label="Model"
+              label="型号"
               value={item.model}
               onChange={(model) => {
                 const items = [...value.competitors.items];
@@ -275,12 +275,12 @@ export function BusinessDimensionForm({
                   onChange({ ...value, competitors: { ...value.competitors, items } });
                 }}
               />
-              Highlight on slide
+              幻灯片高亮显示
             </label>
           </RowCard>
         ))}
         <AddRowButton
-          label="Add competitor"
+          label="添加竞品"
           onClick={() =>
             onChange({
               ...value,

@@ -21,21 +21,21 @@ export function EquipmentDimensionForm({
   return (
     <div className="space-y-4">
       <div className="grid gap-3 md:grid-cols-2">
-        <TextField label="Slide title" value={value.title} onChange={(title) => onChange({ ...value, title })} />
-        <TextField label="Top-right badge" value={value.badge} onChange={(badge) => onChange({ ...value, badge })} />
+        <TextField label="幻灯片标题" value={value.title} onChange={(title) => onChange({ ...value, title })} />
+        <TextField label="右上角徽章" value={value.badge} onChange={(badge) => onChange({ ...value, badge })} />
       </div>
 
-      <FieldGroup title="Category summary cards">
+      <FieldGroup title="分类汇总卡片">
         {value.summary.map((row, i) => (
           <RowCard
             key={i}
-            title={`Summary ${i + 1}`}
+            title={`汇总 ${i + 1}`}
             onRemove={() =>
               onChange({ ...value, summary: value.summary.filter((_, j) => j !== i) })
             }
           >
             <TextField
-              label="Label"
+              label="标签"
               value={row.label}
               onChange={(label) => {
                 const summary = [...value.summary];
@@ -44,7 +44,7 @@ export function EquipmentDimensionForm({
               }}
             />
             <NumberField
-              label="Count"
+              label="数量"
               value={row.count}
               onChange={(count) => {
                 const summary = [...value.summary];
@@ -53,7 +53,7 @@ export function EquipmentDimensionForm({
               }}
             />
             <TextField
-              label="Percent text"
+              label="占比文案"
               value={row.percent}
               onChange={(percent) => {
                 const summary = [...value.summary];
@@ -62,7 +62,7 @@ export function EquipmentDimensionForm({
               }}
             />
             <ThemeSelect
-              label="Theme"
+              label="主题色"
               value={row.theme}
               onChange={(theme) => {
                 const summary = [...value.summary];
@@ -73,7 +73,7 @@ export function EquipmentDimensionForm({
           </RowCard>
         ))}
         <AddRowButton
-          label="Add summary row"
+          label="添加汇总行"
           onClick={() =>
             onChange({
               ...value,
@@ -86,17 +86,17 @@ export function EquipmentDimensionForm({
         />
       </FieldGroup>
 
-      <FieldGroup title="Activation status">
+      <FieldGroup title="启用状态">
         <div className="grid gap-3 md:grid-cols-2">
           <NumberField
-            label="In use"
+            label="在用"
             value={value.activation.inUse}
             onChange={(inUse) =>
               onChange({ ...value, activation: { ...value.activation, inUse } })
             }
           />
           <NumberField
-            label="Not in use"
+            label="未启用"
             value={value.activation.idle}
             onChange={(idle) =>
               onChange({ ...value, activation: { ...value.activation, idle } })
@@ -105,17 +105,17 @@ export function EquipmentDimensionForm({
         </div>
       </FieldGroup>
 
-      <FieldGroup title="Models by category">
+      <FieldGroup title="设备构成与型号">
         {value.models.map((model, i) => (
           <RowCard
             key={i}
-            title={`Model group ${i + 1}`}
+            title={`型号组 ${i + 1}`}
             onRemove={() =>
               onChange({ ...value, models: value.models.filter((_, j) => j !== i) })
             }
           >
             <TextField
-              label="Category"
+              label="类别"
               value={model.category}
               onChange={(category) => {
                 const models = [...value.models];
@@ -124,7 +124,7 @@ export function EquipmentDimensionForm({
               }}
             />
             <TextField
-              label="Count label"
+              label="数量标签"
               value={model.count}
               onChange={(count) => {
                 const models = [...value.models];
@@ -133,7 +133,7 @@ export function EquipmentDimensionForm({
               }}
             />
             <ThemeSelect
-              label="Theme"
+              label="主题色"
               value={model.theme}
               onChange={(theme) => {
                 const models = [...value.models];
@@ -143,7 +143,7 @@ export function EquipmentDimensionForm({
             />
             <div className="md:col-span-2">
               <TextAreaField
-                label="Model list (use line breaks between lines)"
+                label="型号清单（换行分隔多行）"
                 value={model.text}
                 onChange={(text) => {
                   const models = [...value.models];
@@ -156,7 +156,7 @@ export function EquipmentDimensionForm({
           </RowCard>
         ))}
         <AddRowButton
-          label="Add model group"
+          label="添加型号组"
           onClick={() =>
             onChange({
               ...value,
@@ -166,17 +166,17 @@ export function EquipmentDimensionForm({
         />
       </FieldGroup>
 
-      <FieldGroup title="Install locations">
+      <FieldGroup title="安装区域分布">
         {value.locations.map((loc, i) => (
           <RowCard
             key={i}
-            title={`Location ${i + 1}`}
+            title={`区域 ${i + 1}`}
             onRemove={() =>
               onChange({ ...value, locations: value.locations.filter((_, j) => j !== i) })
             }
           >
             <TextField
-              label="Area name"
+              label="区域名称"
               value={loc.name}
               onChange={(name) => {
                 const locations = [...value.locations];
@@ -185,7 +185,7 @@ export function EquipmentDimensionForm({
               }}
             />
             <NumberField
-              label="Unit count"
+              label="台数"
               value={loc.count}
               onChange={(count) => {
                 const locations = [...value.locations];
@@ -196,7 +196,7 @@ export function EquipmentDimensionForm({
           </RowCard>
         ))}
         <AddRowButton
-          label="Add location"
+          label="添加区域"
           onClick={() =>
             onChange({
               ...value,
@@ -207,17 +207,17 @@ export function EquipmentDimensionForm({
       </FieldGroup>
 
       <TextAreaField
-        label="Status note"
+        label="状态提示"
         value={value.statusNote}
         onChange={(statusNote) => onChange({ ...value, statusNote })}
       />
       <TextAreaField
-        label="Profile summary (footer bar)"
+        label="设备画像（底栏）"
         value={value.profile}
         onChange={(profile) => onChange({ ...value, profile })}
       />
       <TextField
-        label="Footnote"
+        label="脚注"
         value={value.footnote}
         onChange={(footnote) => onChange({ ...value, footnote })}
       />

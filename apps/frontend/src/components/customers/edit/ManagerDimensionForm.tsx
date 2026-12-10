@@ -26,12 +26,12 @@ export function ManagerDimensionForm({
       <DeliverySection value={value} onChange={onChange} />
       <QualificationsSection value={value} onChange={onChange} />
       <TextAreaField
-        label="Capability profile (footer)"
+        label="能力画像（底栏）"
         value={value.profile}
         onChange={(profile) => onChange({ ...value, profile })}
       />
       <TextField
-        label="Footnote"
+        label="脚注"
         value={value.footnote}
         onChange={(footnote) => onChange({ ...value, footnote })}
       />
@@ -48,8 +48,8 @@ function ManagerHeaderFields({
 }) {
   return (
     <div className="grid gap-3 md:grid-cols-2">
-      <TextField label="Manager name (slide title)" value={value.name} onChange={(name) => onChange({ ...value, name })} />
-      <TextField label="Subtitle" value={value.subtitle} onChange={(subtitle) => onChange({ ...value, subtitle })} />
+      <TextField label="客户经理姓名（幻灯片标题）" value={value.name} onChange={(name) => onChange({ ...value, name })} />
+      <TextField label="副标题" value={value.subtitle} onChange={(subtitle) => onChange({ ...value, subtitle })} />
     </div>
   );
 }
@@ -62,17 +62,17 @@ function CareerSection({
   onChange: (v: ManagerDimension) => void;
 }) {
   return (
-    <FieldGroup title="Career timeline">
+    <FieldGroup title="职业历程">
       {value.career.map((item, i) => (
         <RowCard
           key={i}
-          title={`Career ${i + 1}`}
+          title={`历程 ${i + 1}`}
           onRemove={() =>
             onChange({ ...value, career: value.career.filter((_, j) => j !== i) })
           }
         >
           <TextField
-            label="Period"
+            label="时间段"
             value={item.period}
             onChange={(period) => {
               const career = [...value.career];
@@ -81,7 +81,7 @@ function CareerSection({
             }}
           />
           <ThemeSelect
-            label="Theme"
+            label="主题色"
             value={item.theme}
             onChange={(theme) => {
               const career = [...value.career];
@@ -90,7 +90,7 @@ function CareerSection({
             }}
           />
           <TextField
-            label="Title"
+            label="职位"
             value={item.title}
             onChange={(title) => {
               const career = [...value.career];
@@ -99,7 +99,7 @@ function CareerSection({
             }}
           />
           <TextField
-            label="Subtitle"
+            label="副标题"
             value={item.subtitle}
             onChange={(subtitle) => {
               const career = [...value.career];
@@ -110,7 +110,7 @@ function CareerSection({
         </RowCard>
       ))}
       <AddRowButton
-        label="Add career step"
+        label="添加历程"
         onClick={() =>
           onChange({
             ...value,
@@ -130,11 +130,11 @@ function ManagementSection({
   onChange: (v: ManagerDimension) => void;
 }) {
   return (
-    <FieldGroup title="Customer & regional management">
+    <FieldGroup title="客户经营与区域管理">
       {value.management.map((item, i) => (
         <RowCard
           key={i}
-          title={`Item ${item.index || i + 1}`}
+          title={`条目 ${item.index || i + 1}`}
           onRemove={() =>
             onChange({
               ...value,
@@ -143,7 +143,7 @@ function ManagementSection({
           }
         >
           <TextField
-            label="Index label"
+            label="序号标签"
             value={item.index}
             onChange={(index) => {
               const management = [...value.management];
@@ -152,7 +152,7 @@ function ManagementSection({
             }}
           />
           <ThemeSelect
-            label="Theme"
+            label="主题色"
             value={item.theme}
             onChange={(theme) => {
               const management = [...value.management];
@@ -161,7 +161,7 @@ function ManagementSection({
             }}
           />
           <TextField
-            label="Title"
+            label="职位"
             value={item.title}
             onChange={(title) => {
               const management = [...value.management];
@@ -171,7 +171,7 @@ function ManagementSection({
           />
           <div className="md:col-span-2">
             <TextAreaField
-              label="Description"
+              label="说明"
               value={item.text}
               onChange={(text) => {
                 const management = [...value.management];
@@ -183,7 +183,7 @@ function ManagementSection({
         </RowCard>
       ))}
       <AddRowButton
-        label="Add management item"
+        label="添加条目"
         onClick={() =>
           onChange({
             ...value,
@@ -206,31 +206,31 @@ function DeliverySection({
   onChange: (v: ManagerDimension) => void;
 }) {
   return (
-    <FieldGroup title="Project delivery">
+    <FieldGroup title="项目交付实践">
       <TextField
-        label="Highlight"
+        label="高亮文案"
         value={value.delivery.highlight}
         onChange={(highlight) =>
           onChange({ ...value, delivery: { ...value.delivery, highlight } })
         }
       />
       <TextField
-        label="Label"
+        label="说明标签"
         value={value.delivery.label}
         onChange={(label) =>
           onChange({ ...value, delivery: { ...value.delivery, label } })
         }
       />
       <StringListField
-        label="Hospital / site list"
+        label="医院/站点列表"
         items={value.delivery.hospitals}
-        itemLabel="site"
+        itemLabel="站点"
         onChange={(hospitals) =>
           onChange({ ...value, delivery: { ...value.delivery, hospitals } })
         }
       />
       <TextField
-        label="Keywords"
+        label="关键词"
         value={value.delivery.keywords}
         onChange={(keywords) =>
           onChange({ ...value, delivery: { ...value.delivery, keywords } })
@@ -248,9 +248,9 @@ function QualificationsSection({
   onChange: (v: ManagerDimension) => void;
 }) {
   return (
-    <FieldGroup title="Qualifications & honors">
+    <FieldGroup title="专业资质与荣誉">
       <TextAreaField
-        label="Service credentials"
+        label="服务资质"
         value={value.qualifications.service}
         onChange={(service) =>
           onChange({
@@ -261,7 +261,7 @@ function QualificationsSection({
         rows={4}
       />
       <TextField
-        label="Certifications"
+        label="认证能力"
         value={value.qualifications.certification}
         onChange={(certification) =>
           onChange({
@@ -271,7 +271,7 @@ function QualificationsSection({
         }
       />
       <TextAreaField
-        label="Honors"
+        label="荣誉表现"
         value={value.qualifications.honors}
         onChange={(honors) =>
           onChange({

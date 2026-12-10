@@ -15,6 +15,15 @@ export const THEME_OPTIONS: ThemeColor[] = [
   "pink",
 ];
 
+const THEME_LABELS: Record<ThemeColor, string> = {
+  red: "红色",
+  blue: "蓝色",
+  orange: "橙色",
+  purple: "紫色",
+  green: "绿色",
+  pink: "粉色",
+};
+
 export function FieldGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="rounded-lg border border-slate-200 bg-slate-50/50 p-3">
@@ -104,7 +113,7 @@ export function ThemeSelect({
       >
         {THEME_OPTIONS.map((t) => (
           <option key={t} value={t}>
-            {t}
+            {THEME_LABELS[t]}
           </option>
         ))}
       </select>
@@ -116,7 +125,7 @@ export function TagsField({
   label,
   tags,
   onChange,
-  hint = "Separate tags with commas",
+  hint = "多个标签用逗号分隔",
 }: {
   label: string;
   tags: string[];
@@ -147,7 +156,7 @@ export function StringListField({
   label,
   items,
   onChange,
-  itemLabel = "Line",
+  itemLabel = "行",
 }: {
   label: string;
   items: string[];
@@ -174,7 +183,7 @@ export function StringListField({
               size="sm"
               onClick={() => onChange(items.filter((_, j) => j !== i))}
             >
-              Remove
+              删除
             </Button>
           </div>
         ))}
@@ -184,7 +193,7 @@ export function StringListField({
           size="sm"
           onClick={() => onChange([...items, ""])}
         >
-          Add {itemLabel}
+          添加{itemLabel}
         </Button>
       </div>
     </div>
@@ -205,7 +214,7 @@ export function RowCard({
       <div className="mb-2 flex items-center justify-between gap-2">
         <span className="text-xs font-semibold text-slate-700">{title}</span>
         <Button type="button" variant="ghost" size="sm" onClick={onRemove}>
-          Remove row
+          删除行
         </Button>
       </div>
       <div className="grid gap-3 md:grid-cols-2">{children}</div>

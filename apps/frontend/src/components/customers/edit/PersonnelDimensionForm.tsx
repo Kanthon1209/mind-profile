@@ -22,28 +22,28 @@ export function PersonnelDimensionForm({
     <div className="space-y-4">
       <div className="grid gap-3 md:grid-cols-2">
         <TextField
-          label="Slide title"
+          label="幻灯片标题"
           value={value.title}
           onChange={(title) => onChange({ ...value, title })}
         />
         <TextField
-          label="Top-right badge"
+          label="右上角徽章"
           value={value.badge}
           onChange={(badge) => onChange({ ...value, badge })}
         />
       </div>
-      <FieldGroup title="Department director">
+      <FieldGroup title="科室主任">
         <PersonCardFields
           card={value.director}
           onChange={(director) => onChange({ ...value, director })}
           showTheme={false}
         />
       </FieldGroup>
-      <FieldGroup title="Group leaders">
+      <FieldGroup title="专业组长">
         {value.leaders.map((leader, i) => (
           <RowCard
             key={i}
-            title={`Leader ${i + 1}`}
+            title={`组长 ${i + 1}`}
             onRemove={() =>
               onChange({
                 ...value,
@@ -63,7 +63,7 @@ export function PersonnelDimensionForm({
           </RowCard>
         ))}
         <AddRowButton
-          label="Add leader"
+          label="添加组长"
           onClick={() =>
             onChange({
               ...value,
@@ -83,12 +83,12 @@ export function PersonnelDimensionForm({
         />
       </FieldGroup>
       <TextAreaField
-        label="Coordination summary (footer)"
+        label="协同机制（底栏）"
         value={value.coordination}
         onChange={(coordination) => onChange({ ...value, coordination })}
       />
       <TextField
-        label="Footnote"
+        label="脚注"
         value={value.footnote}
         onChange={(footnote) => onChange({ ...value, footnote })}
       />
@@ -107,26 +107,26 @@ function PersonCardFields({
 }) {
   return (
     <>
-      <TextField label="Name" value={card.name} onChange={(name) => onChange({ ...card, name })} />
-      <TextField label="Role" value={card.role} onChange={(role) => onChange({ ...card, role })} />
+      <TextField label="姓名" value={card.name} onChange={(name) => onChange({ ...card, name })} />
+      <TextField label="职务" value={card.role} onChange={(role) => onChange({ ...card, role })} />
       <TextField
-        label="Headline"
+        label="职责标题"
         value={card.headline}
         onChange={(headline) => onChange({ ...card, headline })}
       />
       <div className="md:col-span-2">
         <TextAreaField
-          label="Description"
+          label="职责说明"
           value={card.description}
           onChange={(description) => onChange({ ...card, description })}
         />
       </div>
       <div className="md:col-span-2">
-        <TagsField label="Tags" tags={card.tags} onChange={(tags) => onChange({ ...card, tags })} />
+        <TagsField label="标签" tags={card.tags} onChange={(tags) => onChange({ ...card, tags })} />
       </div>
       {showTheme && "theme" in card ? (
         <ThemeSelect
-          label="Theme color"
+          label="主题色"
           value={card.theme}
           onChange={(theme) => onChange({ ...card, theme } as LeaderCard)}
         />

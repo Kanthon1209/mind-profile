@@ -17,12 +17,12 @@ import { updateCustomerProfile } from "@/lib/api";
 import type { CustomerProfileResponse, Dimensions } from "@/lib/types";
 
 const dimensionKeys = [
-  ["overview", "01 Overview"],
-  ["personnel", "02 Personnel"],
-  ["business", "03 Business"],
-  ["equipment", "04 Equipment"],
-  ["tat", "05 TAT"],
-  ["manager", "06 Manager"],
+  ["overview", "01 客户概览"],
+  ["personnel", "02 关键人员"],
+  ["business", "03 业务体量"],
+  ["equipment", "04 设备现状"],
+  ["tat", "05 TAT 进展"],
+  ["manager", "06 客户经理"],
 ] as const;
 
 export function ProfileEditor({
@@ -45,10 +45,10 @@ export function ProfileEditor({
     try {
       const saved = await updateCustomerProfile(profile.id, profile);
       setProfile(saved);
-      setMessage("Saved. Open preview to see updated portrait slides.");
+      setMessage("已保存，画像展示页将显示最新内容。");
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Save failed");
+      setError(err instanceof Error ? err.message : "保存失败");
     } finally {
       setSaving(false);
     }
@@ -66,15 +66,15 @@ export function ProfileEditor({
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
           <div>
-            <p className="text-xs font-semibold text-[#c8102e]">Edit customer portrait</p>
+            <p className="text-xs font-semibold text-[#c8102e]">编辑客户画像</p>
             <h1 className="text-xl font-bold text-slate-900">{profile.name}</h1>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button asChild variant="outline">
-              <Link href={`/customers/${profile.id}`}>Preview portrait</Link>
+              <Link href={`/customers/${profile.id}`}>预览画像</Link>
             </Button>
             <Button onClick={onSave} disabled={saving}>
-              {saving ? "Saving…" : "Save"}
+              {saving ? "保存中…" : "保存"}
             </Button>
           </div>
         </div>
@@ -93,14 +93,14 @@ export function ProfileEditor({
         ) : null}
 
         <section className="mb-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <h2 className="mb-3 text-sm font-semibold text-slate-800">Basic info</h2>
+          <h2 className="mb-3 text-sm font-semibold text-slate-800">基本信息</h2>
           <div className="grid gap-3 md:grid-cols-3">
             <div>
-              <Label className="mb-1 block">Customer ID</Label>
+              <Label className="mb-1 block">客户 ID</Label>
               <Input value={profile.id} disabled />
             </div>
             <div>
-              <Label className="mb-1 block">Lab / department name</Label>
+              <Label className="mb-1 block">检验科名称</Label>
               <Input
                 value={profile.name}
                 onChange={(e) =>
@@ -109,7 +109,7 @@ export function ProfileEditor({
               />
             </div>
             <div>
-              <Label className="mb-1 block">Hospital name</Label>
+              <Label className="mb-1 block">医院名称</Label>
               <Input
                 value={profile.hospitalName}
                 onChange={(e) =>
@@ -130,7 +130,7 @@ export function ProfileEditor({
           </TabsList>
 
           <TabsContent value="overview">
-            <EditorCard title="Overview">
+            <EditorCard title="客户概览">
               <OverviewFields
                 value={overview}
                 onChange={(next) => setDimension("overview", next)}
@@ -139,7 +139,7 @@ export function ProfileEditor({
           </TabsContent>
 
           <TabsContent value="personnel">
-            <EditorCard title="Personnel & roles">
+            <EditorCard title="关键人员与职责分工">
               <PersonnelDimensionForm
                 value={profile.dimensions.personnel}
                 onChange={(v) => setDimension("personnel", v)}
@@ -148,7 +148,7 @@ export function ProfileEditor({
           </TabsContent>
 
           <TabsContent value="business">
-            <EditorCard title="Business volume & competition">
+            <EditorCard title="业务体量与竞争格局">
               <BusinessDimensionForm
                 value={profile.dimensions.business}
                 onChange={(v) => setDimension("business", v)}
@@ -157,7 +157,7 @@ export function ProfileEditor({
           </TabsContent>
 
           <TabsContent value="equipment">
-            <EditorCard title="Mindray equipment">
+            <EditorCard title="迈瑞设备现状">
               <EquipmentDimensionForm
                 value={profile.dimensions.equipment}
                 onChange={(v) => setDimension("equipment", v)}
@@ -166,7 +166,7 @@ export function ProfileEditor({
           </TabsContent>
 
           <TabsContent value="tat">
-            <EditorCard title="MT8000 TAT">
+            <EditorCard title="MT8000 高峰期 TAT">
               <TATDimensionForm
                 value={profile.dimensions.tat}
                 onChange={(v) => setDimension("tat", v)}
@@ -175,7 +175,7 @@ export function ProfileEditor({
           </TabsContent>
 
           <TabsContent value="manager">
-            <EditorCard title="Account manager">
+            <EditorCard title="客户经理画像">
               <ManagerDimensionForm
                 value={profile.dimensions.manager}
                 onChange={(v) => setDimension("manager", v)}
@@ -197,10 +197,10 @@ function OverviewFields({
 }) {
   const fields: { key: keyof Dimensions["overview"]; label: string }[] = useMemo(
     () => [
-      { key: "title", label: "Cover title" },
-      { key: "subtitle", label: "Subtitle" },
-      { key: "accountManager", label: "Account manager" },
-      { key: "date", label: "Date" },
+      { key: "title", label: "封面标题" },
+      { key: "subtitle", label: "副标题" },
+      { key: "accountManager", label: "客户经理" },
+      { key: "date", label: "日期" },
     ],
     [],
   );
