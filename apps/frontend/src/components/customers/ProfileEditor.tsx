@@ -4,21 +4,25 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
+import { BusinessDimensionForm } from "@/components/customers/edit/BusinessDimensionForm";
+import { EquipmentDimensionForm } from "@/components/customers/edit/EquipmentDimensionForm";
+import { ManagerDimensionForm } from "@/components/customers/edit/ManagerDimensionForm";
+import { PersonnelDimensionForm } from "@/components/customers/edit/PersonnelDimensionForm";
+import { TATDimensionForm } from "@/components/customers/edit/TATDimensionForm";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Textarea } from "@/components/ui/textarea";
 import { updateCustomerProfile } from "@/lib/api";
 import type { CustomerProfileResponse, Dimensions } from "@/lib/types";
 
 const dimensionKeys = [
-  ["overview", "01 客户概览"],
-  ["personnel", "02 关键人员"],
-  ["business", "03 业务体量"],
-  ["equipment", "04 设备现状"],
-  ["tat", "05 TAT 进展"],
-  ["manager", "06 客户经理"],
+  ["overview", "01 Overview"],
+  ["personnel", "02 Personnel"],
+  ["business", "03 Business"],
+  ["equipment", "04 Equipment"],
+  ["tat", "05 TAT"],
+  ["manager", "06 Manager"],
 ] as const;
 
 export function ProfileEditor({
@@ -28,9 +32,6 @@ export function ProfileEditor({
 }) {
   const router = useRouter();
   const [profile, setProfile] = useState(initialProfile);
-  const [jsonDrafts, setJsonDrafts] = useState<Record<string, string>>(() =>
-    draftsFromDimensions(initialProfile.dimensions),
-  );
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -42,26 +43,22 @@ export function ProfileEditor({
     setError(null);
     setMessage(null);
     try {
-      const dimensions = { ...profile.dimensions };
-      for (const [key] of dimensionKeys) {
-        if (key === "overview") continue;
-        try {
-          dimensions[key] = JSON.parse(jsonDrafts[key]) as never;
-        } catch {
-          throw new Error(`${key} 维度 JSON 格式无效，请检查后再保存`);
-        }
-      }
-      const next: CustomerProfileResponse = { ...profile, dimensions };
-      const saved = await updateCustomerProfile(profile.id, next);
+      const saved = await updateCustomerProfile(profile.id, profile);
       setProfile(saved);
-      setJsonDrafts(draftsFromDimensions(saved.dimensions));
-      setMessage("已保存，画像展示页将显示最新内容。");
+      setMessage("Saved. Open preview to see updated portrait slides.");
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "保存失败");
+      setError(err instanceof Error ? err.message : "Save failed");
     } finally {
       setSaving(false);
     }
+  }
+
+  function setDimension<K extends keyof Dimensions>(key: K, value: Dimensions[K]) {
+    setProfile((p) => ({
+      ...p,
+      dimensions: { ...p.dimensions, [key]: value },
+    }));
   }
 
   return (
@@ -69,15 +66,15 @@ export function ProfileEditor({
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
           <div>
-            <p className="text-xs font-semibold text-[#c8102e]">编辑客户画像</p>
+            <p className="text-xs font-semibold text-[#c8102e]">Edit customer portrait</p>
             <h1 className="text-xl font-bold text-slate-900">{profile.name}</h1>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button asChild variant="outline">
-              <Link href={`/customers/${profile.id}`}>预览画像</Link>
+              <Link href={`/customers/${profile.id}`}>Preview portrait</Link>
             </Button>
             <Button onClick={onSave} disabled={saving}>
-              {saving ? "保存中…" : "保存"}
+              {saving ? "Saving…" : "Save"}
             </Button>
           </div>
         </div>
@@ -96,14 +93,14 @@ export function ProfileEditor({
         ) : null}
 
         <section className="mb-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <h2 className="mb-3 text-sm font-semibold text-slate-800">基本信息</h2>
+          <h2 className="mb-3 text-sm font-semibold text-slate-800">Basic info</h2>
           <div className="grid gap-3 md:grid-cols-3">
             <div>
-              <Label className="mb-1 block">客户 ID</Label>
+              <Label className="mb-1 block">Customer ID</Label>
               <Input value={profile.id} disabled />
             </div>
             <div>
-              <Label className="mb-1 block">检验科名称</Label>
+              <Label className="mb-1 block">Lab / department name</Label>
               <Input
                 value={profile.name}
                 onChange={(e) =>
@@ -112,7 +109,7 @@ export function ProfileEditor({
               />
             </div>
             <div>
-              <Label className="mb-1 block">医院名称</Label>
+              <Label className="mb-1 block">Hospital name</Label>
               <Input
                 value={profile.hospitalName}
                 onChange={(e) =>
@@ -133,37 +130,58 @@ export function ProfileEditor({
           </TabsList>
 
           <TabsContent value="overview">
-            <EditorCard title="客户概览（表单编辑）">
+            <EditorCard title="Overview">
               <OverviewFields
                 value={overview}
-                onChange={(next) =>
-                  setProfile((p) => ({
-                    ...p,
-                    dimensions: { ...p.dimensions, overview: next },
-                  }))
-                }
+                onChange={(next) => setDimension("overview", next)}
               />
             </EditorCard>
           </TabsContent>
 
-          {dimensionKeys
-            .filter(([k]) => k !== "overview")
-            .map(([key, label]) => (
-              <TabsContent key={key} value={key}>
-                <EditorCard title={`${label}（JSON 结构化编辑）`}>
-                  <p className="mb-2 text-xs text-slate-500">
-                    修改下方 JSON 后点击「保存」。保存后画像六页会按此数据渲染。
-                  </p>
-                  <Textarea
-                    className="min-h-[420px] font-mono text-xs"
-                    value={jsonDrafts[key]}
-                    onChange={(e) =>
-                      setJsonDrafts((d) => ({ ...d, [key]: e.target.value }))
-                    }
-                  />
-                </EditorCard>
-              </TabsContent>
-            ))}
+          <TabsContent value="personnel">
+            <EditorCard title="Personnel & roles">
+              <PersonnelDimensionForm
+                value={profile.dimensions.personnel}
+                onChange={(v) => setDimension("personnel", v)}
+              />
+            </EditorCard>
+          </TabsContent>
+
+          <TabsContent value="business">
+            <EditorCard title="Business volume & competition">
+              <BusinessDimensionForm
+                value={profile.dimensions.business}
+                onChange={(v) => setDimension("business", v)}
+              />
+            </EditorCard>
+          </TabsContent>
+
+          <TabsContent value="equipment">
+            <EditorCard title="Mindray equipment">
+              <EquipmentDimensionForm
+                value={profile.dimensions.equipment}
+                onChange={(v) => setDimension("equipment", v)}
+              />
+            </EditorCard>
+          </TabsContent>
+
+          <TabsContent value="tat">
+            <EditorCard title="MT8000 TAT">
+              <TATDimensionForm
+                value={profile.dimensions.tat}
+                onChange={(v) => setDimension("tat", v)}
+              />
+            </EditorCard>
+          </TabsContent>
+
+          <TabsContent value="manager">
+            <EditorCard title="Account manager">
+              <ManagerDimensionForm
+                value={profile.dimensions.manager}
+                onChange={(v) => setDimension("manager", v)}
+              />
+            </EditorCard>
+          </TabsContent>
         </Tabs>
       </main>
     </div>
@@ -179,10 +197,10 @@ function OverviewFields({
 }) {
   const fields: { key: keyof Dimensions["overview"]; label: string }[] = useMemo(
     () => [
-      { key: "title", label: "封面标题" },
-      { key: "subtitle", label: "副标题" },
-      { key: "accountManager", label: "客户经理" },
-      { key: "date", label: "日期" },
+      { key: "title", label: "Cover title" },
+      { key: "subtitle", label: "Subtitle" },
+      { key: "accountManager", label: "Account manager" },
+      { key: "date", label: "Date" },
     ],
     [],
   );
@@ -214,14 +232,4 @@ function EditorCard({
       {children}
     </section>
   );
-}
-
-function draftsFromDimensions(dimensions: Dimensions): Record<string, string> {
-  return {
-    personnel: JSON.stringify(dimensions.personnel, null, 2),
-    business: JSON.stringify(dimensions.business, null, 2),
-    equipment: JSON.stringify(dimensions.equipment, null, 2),
-    tat: JSON.stringify(dimensions.tat, null, 2),
-    manager: JSON.stringify(dimensions.manager, null, 2),
-  };
 }
