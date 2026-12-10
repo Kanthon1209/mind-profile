@@ -40,14 +40,14 @@ export function ProfileViewer({
               aria-label={key}
               className="relative w-full shrink-0"
             >
+              {renderSlide(key, profile)}
               {key === "personnel" ? (
-                <div className="pointer-events-none absolute inset-0 z-[60] overflow-visible">
-                  <div className="pointer-events-auto absolute left-0 top-8 -translate-x-[calc(100%+0.75rem)]">
+                <div className="pointer-events-none absolute inset-0 z-[60]">
+                  <div className="pointer-events-auto absolute left-5 top-7">
                     <CustomerSelectFloating currentId={profile.id} />
                   </div>
                 </div>
               ) : null}
-              {renderSlide(key, profile)}
               <button
                 type="button"
                 onClick={() => setEditing(key)}
