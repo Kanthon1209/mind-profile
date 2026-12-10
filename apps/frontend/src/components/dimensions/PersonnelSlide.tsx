@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { SlideCanvas } from "@/components/profile/SlideCanvas";
 import { SlideHeader } from "@/components/profile/SlideHeader";
 import { SummaryBar } from "@/components/profile/SummaryBar";
@@ -8,13 +10,20 @@ import { cn } from "@/lib/utils";
 export function PersonnelSlide({
   hospitalName,
   data,
+  overlay,
 }: {
   hospitalName: string;
   data: PersonnelDimension;
+  overlay?: ReactNode;
 }) {
   return (
     <SlideCanvas>
       <div className="relative flex h-full min-h-0 flex-col">
+        {overlay ? (
+          <div className="pointer-events-none absolute inset-0 z-50">
+            <div className="pointer-events-auto absolute left-5 top-7">{overlay}</div>
+          </div>
+        ) : null}
         <SlideHeader
           hospitalName={hospitalName}
           title={data.title}

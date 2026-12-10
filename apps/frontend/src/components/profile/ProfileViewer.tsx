@@ -32,7 +32,7 @@ export function ProfileViewer({
   return (
     <PortraitStackProvider>
       <div className="min-h-screen bg-slate-100">
-        <main className="mx-auto flex w-full max-w-[1280px] flex-col">
+        <main className="mx-auto flex w-full max-w-7xl flex-col">
           {PORTRAIT_DIMENSION_ORDER.map((key) => (
             <section
               key={key}
@@ -41,13 +41,6 @@ export function ProfileViewer({
               className="relative w-full shrink-0"
             >
               {renderSlide(key, profile)}
-              {key === "personnel" ? (
-                <div className="pointer-events-none absolute inset-0 z-[60]">
-                  <div className="pointer-events-auto absolute left-5 top-7">
-                    <CustomerSelectFloating currentId={profile.id} />
-                  </div>
-                </div>
-              ) : null}
               <button
                 type="button"
                 onClick={() => setEditing(key)}
@@ -72,12 +65,19 @@ export function ProfileViewer({
   );
 }
 
-function renderSlide(key: PortraitDimensionKey, profile: CustomerProfileResponse) {
+function renderSlide(
+  key: PortraitDimensionKey,
+  profile: CustomerProfileResponse,
+) {
   const { dimensions, hospitalName } = profile;
   switch (key) {
     case "personnel":
       return (
-        <PersonnelSlide hospitalName={hospitalName} data={dimensions.personnel} />
+        <PersonnelSlide
+          hospitalName={hospitalName}
+          data={dimensions.personnel}
+          overlay={<CustomerSelectFloating currentId={profile.id} />}
+        />
       );
     case "business":
       return (
