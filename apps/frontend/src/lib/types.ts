@@ -196,10 +196,10 @@ export const DIMENSION_ORDER: DimensionKey[] = [
   "manager",
 ];
 
-/** Five blocks shown on the vertical portrait page (no cover slide). */
+/** Blocks on the vertical portrait page (no cover slide, no manager slide). */
 export const PORTRAIT_DIMENSION_ORDER = DIMENSION_ORDER.filter(
-  (k) => k !== "overview",
-) as Exclude<DimensionKey, "overview">[];
+  (k) => k !== "overview" && k !== "manager",
+) as Exclude<DimensionKey, "overview" | "manager">[];
 
 export type PortraitDimensionKey = (typeof PORTRAIT_DIMENSION_ORDER)[number];
 

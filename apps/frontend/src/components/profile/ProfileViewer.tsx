@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 
 import { BusinessSlide } from "@/components/dimensions/BusinessSlide";
 import { EquipmentSlide } from "@/components/dimensions/EquipmentSlide";
-import { ManagerSlide } from "@/components/dimensions/ManagerSlide";
 import { PersonnelSlide } from "@/components/dimensions/PersonnelSlide";
 import { TATSlide } from "@/components/dimensions/TATSlide";
+import { CreateCustomerPortraitPill } from "@/components/profile/CreateCustomerPortraitOverlay";
+import { CustomerBasicInfoOverlay } from "@/components/profile/CustomerBasicInfoOverlay";
 import { CustomerSelectFloating } from "@/components/profile/CustomerSelectFloating";
 import { DimensionEditOverlay } from "@/components/profile/DimensionEditOverlay";
 import { PortraitStackProvider } from "@/components/profile/PortraitStackContext";
@@ -23,35 +24,47 @@ export function ProfileViewer({
 }) {
   const [profile, setProfile] = useState(initialProfile);
   const [editing, setEditing] = useState<PortraitDimensionKey | null>(null);
+  const [editingBasicInfo, setEditingBasicInfo] = useState(false);
 
   useEffect(() => {
     setProfile(initialProfile);
     setEditing(null);
+    setEditingBasicInfo(false);
   }, [initialProfile]);
 
   return (
     <PortraitStackProvider>
       <div className="min-h-screen bg-slate-100">
-        <main className="mx-auto flex w-full max-w-7xl flex-col">
+        <main className="flex w-full flex-col">
           {PORTRAIT_DIMENSION_ORDER.map((key) => (
             <section
               key={key}
               id={key}
               aria-label={key}
-              className="relative w-full shrink-0"
+              className="relative flex w-full shrink-0 justify-center"
             >
-              {renderSlide(key, profile)}
-              <button
-                type="button"
-                onClick={() => setEditing(key)}
-                className="absolute bottom-5 right-5 z-40 rounded-sm bg-[#c8102e] px-5 py-1.5 text-sm font-medium text-white shadow-md transition hover:bg-[#a50d25]"
-              >
-                修改
-              </button>
+              <div className="relative w-full max-w-7xl shrink-0">
+                {renderSlide(key, profile, () => setEditingBasicInfo(true))}
+                <button
+                  type="button"
+                  onClick={() => setEditing(key)}
+                  className="pointer-events-auto absolute bottom-8 left-full z-40 ml-3 whitespace-nowrap rounded-sm bg-[#c8102e] px-5 py-1.5 text-sm font-medium text-white shadow-md transition hover:bg-[#a50d25]"
+                >
+                  修改
+                </button>
+              </div>
             </section>
           ))}
         </main>
       </div>
+
+      {editingBasicInfo ? (
+        <CustomerBasicInfoOverlay
+          profile={profile}
+          onClose={() => setEditingBasicInfo(false)}
+          onSaved={setProfile}
+        />
+      ) : null}
 
       {editing ? (
         <DimensionEditOverlay
@@ -68,6 +81,7 @@ export function ProfileViewer({
 function renderSlide(
   key: PortraitDimensionKey,
   profile: CustomerProfileResponse,
+  onEditBasicInfo: () => void,
 ) {
   const { dimensions, hospitalName } = profile;
   switch (key) {
@@ -76,7 +90,22 @@ function renderSlide(
         <PersonnelSlide
           hospitalName={hospitalName}
           data={dimensions.personnel}
-          overlay={<CustomerSelectFloating currentId={profile.id} />}
+          overlay={
+            <div className="flex flex-col items-start gap-2">
+              <CustomerSelectFloating
+                key={profile.id + profile.name}
+                currentId={profile.id}
+              />
+              <button
+                type="button"
+                onClick={onEditBasicInfo}
+                className="whitespace-nowrap rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-medium text-slate-800 shadow-sm transition hover:bg-slate-50"
+              >
+                编辑名称
+              </button>
+              <CreateCustomerPortraitPill />
+            </div>
+          }
         />
       );
     case "business":
@@ -89,8 +118,6 @@ function renderSlide(
       );
     case "tat":
       return <TATSlide hospitalName={hospitalName} data={dimensions.tat} />;
-    case "manager":
-      return <ManagerSlide data={dimensions.manager} />;
     default:
       return null;
   }

@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 
 import { BusinessDimensionForm } from "@/components/customers/edit/BusinessDimensionForm";
 import { EquipmentDimensionForm } from "@/components/customers/edit/EquipmentDimensionForm";
-import { ManagerDimensionForm } from "@/components/customers/edit/ManagerDimensionForm";
 import { PersonnelDimensionForm } from "@/components/customers/edit/PersonnelDimensionForm";
 import { TATDimensionForm } from "@/components/customers/edit/TATDimensionForm";
 import { Button } from "@/components/ui/button";
@@ -22,7 +21,6 @@ const titles: Record<PortraitDimensionKey, string> = {
   business: "业务体量与竞争格局",
   equipment: "迈瑞设备现状",
   tat: "MT8000 高峰期 TAT",
-  manager: "客户经理画像",
 };
 
 export function DimensionEditOverlay({
@@ -128,12 +126,6 @@ export function DimensionEditOverlay({
             <TATDimensionForm
               value={draft.dimensions.tat}
               onChange={(v) => setDimension("tat", v)}
-            />
-          ) : null}
-          {dimension === "manager" ? (
-            <ManagerDimensionForm
-              value={draft.dimensions.manager}
-              onChange={(v) => setDimension("manager", v)}
             />
           ) : null}
         </div>
