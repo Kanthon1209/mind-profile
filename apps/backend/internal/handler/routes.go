@@ -15,9 +15,24 @@ func RegisterHandlers(server *rest.Server, ctx *svc.ServiceContext) {
 			Handler: listCustomersHandler(ctx),
 		},
 		{
+			Method:  http.MethodPost,
+			Path:    "/api/v1/customers",
+			Handler: createCustomerHandler(ctx),
+		},
+		{
+			Method:  http.MethodPost,
+			Path:    "/api/v1/customers/:id/duplicate",
+			Handler: duplicateCustomerHandler(ctx),
+		},
+		{
 			Method:  http.MethodGet,
 			Path:    "/api/v1/customers/:id/profile",
 			Handler: getCustomerProfileHandler(ctx),
+		},
+		{
+			Method:  http.MethodPut,
+			Path:    "/api/v1/customers/:id/profile",
+			Handler: updateCustomerProfileHandler(ctx),
 		},
 	})
 }

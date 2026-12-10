@@ -9,3 +9,4 @@ bin/
 .env.*
 apps/frontend/.next/
 apps/backend/bin/
+apps/backend/data/

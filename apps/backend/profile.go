@@ -2,6 +2,7 @@ package main
 
 import (
 	"flag"
+	"fmt"
 
 	"github.com/Kanthon1209/mind-profile/apps/backend/internal/config"
 	"github.com/Kanthon1209/mind-profile/apps/backend/internal/handler"
@@ -21,7 +22,10 @@ func main() {
 	server := rest.MustNewServer(c.RestConf, rest.WithCors("*"))
 	defer server.Stop()
 
-	ctx := svc.NewServiceContext()
+	ctx := svc.NewServiceContext(&c)
+	defer ctx.Store.Close()
+	fmt.Printf("SQLite database: %s\n", ctx.Store.DBPath())
+
 	handler.RegisterHandlers(server, ctx)
 
 	server.Start()

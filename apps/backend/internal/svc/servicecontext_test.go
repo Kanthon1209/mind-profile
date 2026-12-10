@@ -1,19 +1,28 @@
 package svc
 
 import (
+	"context"
+	"os"
+	"path/filepath"
 	"testing"
+
+	"github.com/Kanthon1209/mind-profile/apps/backend/internal/config"
 )
 
-func TestNewServiceContextLoadsProfile(t *testing.T) {
-	ctx := NewServiceContext()
-	profile, ok := ctx.Profiles["huangpi-lab"]
-	if !ok {
-		t.Fatal("expected huangpi-lab profile")
+func TestNewServiceContextSeedsSampleCustomer(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "data")
+	c := &config.Config{DataDir: dir}
+	ctx := NewServiceContext(c)
+	t.Cleanup(func() { _ = ctx.Store.Close() })
+
+	customers, err := ctx.Store.ListCustomers(context.Background())
+	if err != nil {
+		t.Fatal(err)
 	}
-	if profile.Dimensions.Overview.Title != "黄陂区人民医院检验科简介" {
-		t.Fatalf("unexpected title: %s", profile.Dimensions.Overview.Title)
+	if len(customers) != 1 || customers[0].ID != "huangpi-lab" {
+		t.Fatalf("unexpected seed: %+v", customers)
 	}
-	if len(profile.Dimensions.Business.Volume.Items) != 4 {
-		t.Fatalf("expected 4 volume items")
+	if _, err := os.Stat(ctx.Store.DBPath()); err != nil {
+		t.Fatalf("db missing: %v", err)
 	}
 }

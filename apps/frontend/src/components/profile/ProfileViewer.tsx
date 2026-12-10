@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
@@ -55,13 +56,18 @@ export function ProfileViewer({ profile }: { profile: CustomerProfileResponse })
             </p>
             <h1 className="text-lg font-bold text-slate-900">{profile.name}</h1>
           </div>
-          <DimensionControls
-            canPrev={canPrev}
-            canNext={canNext}
-            onPrev={() => go(-1)}
-            onNext={() => go(1)}
-            label={`${activeIndex + 1} / ${DIMENSION_ORDER.length}`}
-          />
+          <div className="flex flex-wrap items-center gap-2">
+            <Button asChild variant="default">
+              <Link href={`/customers/${profile.id}/edit`}>编辑信息</Link>
+            </Button>
+            <DimensionControls
+              canPrev={canPrev}
+              canNext={canNext}
+              onPrev={() => go(-1)}
+              onNext={() => go(1)}
+              label={`${activeIndex + 1} / ${DIMENSION_ORDER.length}`}
+            />
+          </div>
         </div>
       </header>
 

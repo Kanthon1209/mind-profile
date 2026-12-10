@@ -1,27 +1,28 @@
 package svc
 
 import (
-	_ "embed"
-	"encoding/json"
+	"os"
 
-	"github.com/Kanthon1209/mind-profile/apps/backend/internal/types"
+	"github.com/Kanthon1209/mind-profile/apps/backend/internal/config"
+	"github.com/Kanthon1209/mind-profile/apps/backend/internal/store"
 )
 
-//go:embed data/huangpi-lab.json
-var profileJSON []byte
-
 type ServiceContext struct {
-	Profiles map[string]types.CustomerProfileResponse
+	Config *config.Config
+	Store  *store.Store
 }
 
-func NewServiceContext() *ServiceContext {
-	var profile types.CustomerProfileResponse
-	if err := json.Unmarshal(profileJSON, &profile); err != nil {
+func NewServiceContext(c *config.Config) *ServiceContext {
+	dataDir := c.DataDir
+	if env := os.Getenv("MIND_PROFILE_DATA_DIR"); env != "" {
+		dataDir = env
+	}
+	st, err := store.Open(dataDir)
+	if err != nil {
 		panic(err)
 	}
-	return &ServiceContext{
-		Profiles: map[string]types.CustomerProfileResponse{
-			profile.ID: profile,
-		},
+	if err := st.SeedIfEmpty(SeedProfile()); err != nil {
+		panic(err)
 	}
+	return &ServiceContext{Config: c, Store: st}
 }
