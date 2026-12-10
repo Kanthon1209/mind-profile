@@ -1,0 +1,206 @@
+export interface CustomerProfileResponse {
+  id: string;
+  name: string;
+  hospitalName: string;
+  dimensions: Dimensions;
+}
+
+export interface Dimensions {
+  overview: OverviewDimension;
+  personnel: PersonnelDimension;
+  business: BusinessDimension;
+  equipment: EquipmentDimension;
+  tat: TATDimension;
+  manager: ManagerDimension;
+}
+
+export interface OverviewDimension {
+  title: string;
+  subtitle: string;
+  accountManager: string;
+  date: string;
+}
+
+export interface PersonnelDimension {
+  title: string;
+  badge: string;
+  director: PersonnelCard;
+  leaders: LeaderCard[];
+  coordination: string;
+  footnote: string;
+}
+
+export interface PersonnelCard {
+  name: string;
+  role: string;
+  headline: string;
+  description: string;
+  tags: string[];
+}
+
+export interface LeaderCard extends PersonnelCard {
+  theme: ThemeColor;
+}
+
+export interface BusinessDimension {
+  title: string;
+  badge: string;
+  volume: {
+    unit: string;
+    items: VolumeItem[];
+    observation: string;
+    opportunity: string;
+  };
+  projects: ProjectBlock[];
+  mindrayMatrix: {
+    note: string;
+    items: { label: string; text: string }[];
+  };
+  competitors: {
+    focus: string;
+    items: CompetitorItem[];
+  };
+}
+
+export interface VolumeItem {
+  label: string;
+  value: number;
+  color: ThemeColor;
+}
+
+export interface ProjectBlock {
+  category: string;
+  theme: ThemeColor;
+  lines: string[];
+}
+
+export interface CompetitorItem {
+  category: string;
+  highlight?: boolean;
+  brand: string;
+  model: string;
+}
+
+export interface EquipmentDimension {
+  title: string;
+  badge: string;
+  summary: EquipmentStat[];
+  activation: { inUse: number; idle: number };
+  models: EquipmentModel[];
+  locations: { name: string; count: number }[];
+  statusNote: string;
+  profile: string;
+  footnote: string;
+}
+
+export interface EquipmentStat {
+  label: string;
+  count: number;
+  percent: string;
+  theme: ThemeColor;
+}
+
+export interface EquipmentModel {
+  category: string;
+  count: string;
+  theme: ThemeColor;
+  text: string;
+}
+
+export interface TATDimension {
+  title: string;
+  badge: string;
+  problem: {
+    headline: string;
+    detail: string;
+    tags: string[];
+  };
+  causes: TATCause[];
+  coreConflict: string;
+  measures: TATMeasure[];
+  progress: TATProgress[];
+  path: string;
+  footnote: string;
+}
+
+export interface TATCause {
+  index: number;
+  title: string;
+  text: string;
+  theme: ThemeColor;
+}
+
+export interface TATMeasure {
+  id: string;
+  title: string;
+  text: string;
+  theme: ThemeColor;
+}
+
+export interface TATProgress {
+  status: string;
+  theme: ThemeColor;
+  text: string;
+}
+
+export interface ManagerDimension {
+  name: string;
+  subtitle: string;
+  career: CareerItem[];
+  management: ManagementItem[];
+  delivery: {
+    highlight: string;
+    label: string;
+    hospitals: string[];
+    keywords: string;
+  };
+  qualifications: {
+    service: string;
+    certification: string;
+    honors: string;
+  };
+  profile: string;
+  footnote: string;
+}
+
+export interface CareerItem {
+  period: string;
+  title: string;
+  subtitle: string;
+  theme: ThemeColor;
+}
+
+export interface ManagementItem {
+  index: string;
+  title: string;
+  text: string;
+  theme: ThemeColor;
+}
+
+export type ThemeColor = "red" | "blue" | "orange" | "purple" | "green" | "pink";
+
+export type DimensionKey =
+  | "overview"
+  | "personnel"
+  | "business"
+  | "equipment"
+  | "tat"
+  | "manager";
+
+export const DIMENSION_ORDER: DimensionKey[] = [
+  "overview",
+  "personnel",
+  "business",
+  "equipment",
+  "tat",
+  "manager",
+];
+
+export const DIMENSION_LABELS: Record<DimensionKey, string> = {
+  overview: "客户概览",
+  personnel: "关键人员",
+  business: "业务体量",
+  equipment: "设备现状",
+  tat: "TAT 进展",
+  manager: "客户经理",
+};
