@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 import { SlideCanvas } from "@/components/profile/SlideCanvas";
 import { SlideHeader } from "@/components/profile/SlideHeader";
 import { SummaryBar } from "@/components/profile/SummaryBar";
@@ -10,11 +8,9 @@ import { cn } from "@/lib/utils";
 export function PersonnelSlide({
   hospitalName,
   data,
-  overlay,
 }: {
   hospitalName: string;
   data: PersonnelDimension;
-  overlay?: ReactNode;
 }) {
   return (
     <SlideCanvas>
@@ -56,15 +52,7 @@ export function PersonnelSlide({
               </div>
             </div>
             <div className="mx-auto mt-2 h-8 w-px bg-slate-300" />
-            <div className="relative">
-              {overlay ? (
-                <div className="pointer-events-none absolute inset-0 z-50">
-                  <div className="pointer-events-auto absolute right-full top-1/2 mr-3 -translate-y-1/2">
-                    {overlay}
-                  </div>
-                </div>
-              ) : null}
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
               {data.leaders.map((leader) => {
                 const theme = themeMap[leader.theme];
                 return (
@@ -101,7 +89,6 @@ export function PersonnelSlide({
                   </div>
               );
             })}
-              </div>
             </div>
           </div>
         </div>
