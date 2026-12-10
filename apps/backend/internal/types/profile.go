@@ -8,12 +8,12 @@ type CustomerProfileResponse struct {
 }
 
 type Dimensions struct {
-	Overview   OverviewDimension   `json:"overview"`
-	Personnel  PersonnelDimension  `json:"personnel"`
-	Business   BusinessDimension   `json:"business"`
-	Equipment  EquipmentDimension  `json:"equipment"`
-	TAT        TATDimension        `json:"tat"`
-	Manager    ManagerDimension    `json:"manager"`
+	Overview  OverviewDimension  `json:"overview"`
+	Personnel PersonnelDimension `json:"personnel"`
+	Business  BusinessDimension  `json:"business"`
+	Equipment EquipmentDimension `json:"equipment"`
+	TAT       TATDimension       `json:"tat"`
+	Manager   ManagerDimension   `json:"manager"`
 }
 
 type OverviewDimension struct {
@@ -24,12 +24,12 @@ type OverviewDimension struct {
 }
 
 type PersonnelDimension struct {
-	Title        string         `json:"title"`
-	Badge        string         `json:"badge"`
-	Director     PersonnelCard  `json:"director"`
-	Leaders      []LeaderCard   `json:"leaders"`
-	Coordination string         `json:"coordination"`
-	Footnote     string         `json:"footnote"`
+	Title        string        `json:"title"`
+	Badge        string        `json:"badge"`
+	Director     PersonnelCard `json:"director"`
+	Leaders      []LeaderCard  `json:"leaders"`
+	Coordination string        `json:"coordination"`
+	Footnote     string        `json:"footnote"`
 }
 
 type PersonnelCard struct {
@@ -46,12 +46,26 @@ type LeaderCard struct {
 }
 
 type BusinessDimension struct {
-	Title         string           `json:"title"`
-	Badge         string           `json:"badge"`
-	Volume        VolumeBlock      `json:"volume"`
-	Projects      []ProjectBlock   `json:"projects"`
-	MindrayMatrix MindrayMatrix    `json:"mindrayMatrix"`
-	Competitors   CompetitorBlock  `json:"competitors"`
+	Title         string          `json:"title"`
+	Badge         string          `json:"badge"`
+	Volume        VolumeBlock     `json:"volume"`
+	Projects      []ProjectBlock  `json:"projects"`
+	MindrayMatrix MindrayMatrix   `json:"mindrayMatrix"`
+	Competitors   CompetitorBlock `json:"competitors"`
+	Labels        BusinessLabels  `json:"labels,omitempty"`
+}
+
+type BusinessLabels struct {
+	VolumeIndex      string `json:"volumeIndex,omitempty"`
+	VolumeTitle      string `json:"volumeTitle,omitempty"`
+	VolumePrefix     string `json:"volumePrefix,omitempty"`
+	ProjectsIndex    string `json:"projectsIndex,omitempty"`
+	ProjectsTitle    string `json:"projectsTitle,omitempty"`
+	MatrixIndex      string `json:"matrixIndex,omitempty"`
+	MatrixTitle      string `json:"matrixTitle,omitempty"`
+	CompetitorsIndex string `json:"competitorsIndex,omitempty"`
+	CompetitorsTitle string `json:"competitorsTitle,omitempty"`
+	FocusLabel       string `json:"focusLabel,omitempty"`
 }
 
 type VolumeBlock struct {
@@ -74,8 +88,8 @@ type ProjectBlock struct {
 }
 
 type MindrayMatrix struct {
-	Note  string            `json:"note"`
-	Items []MatrixItem      `json:"items"`
+	Note  string       `json:"note"`
+	Items []MatrixItem `json:"items"`
 }
 
 type MatrixItem struct {
@@ -96,15 +110,27 @@ type CompetitorItem struct {
 }
 
 type EquipmentDimension struct {
-	Title      string            `json:"title"`
-	Badge      string            `json:"badge"`
-	Summary    []EquipmentStat   `json:"summary"`
-	Activation ActivationStat    `json:"activation"`
-	Models     []EquipmentModel  `json:"models"`
-	Locations  []LocationStat    `json:"locations"`
-	StatusNote string            `json:"statusNote"`
-	Profile    string            `json:"profile"`
-	Footnote   string            `json:"footnote"`
+	Title      string           `json:"title"`
+	Badge      string           `json:"badge"`
+	Summary    []EquipmentStat  `json:"summary"`
+	Activation ActivationStat   `json:"activation"`
+	Models     []EquipmentModel `json:"models"`
+	Locations  []LocationStat   `json:"locations"`
+	StatusNote string           `json:"statusNote"`
+	Profile    string           `json:"profile"`
+	Footnote   string           `json:"footnote"`
+	Labels     EquipmentLabels  `json:"labels,omitempty"`
+}
+
+type EquipmentLabels struct {
+	ActivationTitle string `json:"activationTitle,omitempty"`
+	InUseLabel      string `json:"inUseLabel,omitempty"`
+	IdleLabel       string `json:"idleLabel,omitempty"`
+	ModelsIndex     string `json:"modelsIndex,omitempty"`
+	ModelsTitle     string `json:"modelsTitle,omitempty"`
+	LocationsIndex  string `json:"locationsIndex,omitempty"`
+	LocationsTitle  string `json:"locationsTitle,omitempty"`
+	StatusTitle     string `json:"statusTitle,omitempty"`
 }
 
 type EquipmentStat struct {
@@ -127,20 +153,33 @@ type EquipmentModel struct {
 }
 
 type LocationStat struct {
-	Name  string `json:"name"`
-	Count int    `json:"count"`
+	Name   string `json:"name"`
+	Count  int    `json:"count"`
+	Suffix string `json:"suffix,omitempty"`
 }
 
 type TATDimension struct {
-	Title        string         `json:"title"`
-	Badge        string         `json:"badge"`
-	Problem      TATProblem     `json:"problem"`
-	Causes       []TATCause     `json:"causes"`
-	CoreConflict string         `json:"coreConflict"`
-	Measures     []TATMeasure   `json:"measures"`
-	Progress     []TATProgress  `json:"progress"`
-	Path         string         `json:"path"`
-	Footnote     string         `json:"footnote"`
+	Title        string        `json:"title"`
+	Badge        string        `json:"badge"`
+	Problem      TATProblem    `json:"problem"`
+	Causes       []TATCause    `json:"causes"`
+	CoreConflict string        `json:"coreConflict"`
+	Measures     []TATMeasure  `json:"measures"`
+	Progress     []TATProgress `json:"progress"`
+	Path         string        `json:"path"`
+	Footnote     string        `json:"footnote"`
+	Labels       TATLabels     `json:"labels,omitempty"`
+}
+
+type TATLabels struct {
+	ProblemIndex  string `json:"problemIndex,omitempty"`
+	ProblemTitle  string `json:"problemTitle,omitempty"`
+	CausesIndex   string `json:"causesIndex,omitempty"`
+	CausesTitle   string `json:"causesTitle,omitempty"`
+	MeasuresIndex string `json:"measuresIndex,omitempty"`
+	MeasuresTitle string `json:"measuresTitle,omitempty"`
+	ProgressIndex string `json:"progressIndex,omitempty"`
+	ProgressTitle string `json:"progressTitle,omitempty"`
 }
 
 type TATProblem struct {
@@ -170,14 +209,14 @@ type TATProgress struct {
 }
 
 type ManagerDimension struct {
-	Name            string              `json:"name"`
-	Subtitle        string              `json:"subtitle"`
-	Career          []CareerItem        `json:"career"`
-	Management      []ManagementItem    `json:"management"`
-	Delivery        DeliveryBlock       `json:"delivery"`
-	Qualifications  QualificationsBlock `json:"qualifications"`
-	Profile         string              `json:"profile"`
-	Footnote        string              `json:"footnote"`
+	Name           string              `json:"name"`
+	Subtitle       string              `json:"subtitle"`
+	Career         []CareerItem        `json:"career"`
+	Management     []ManagementItem    `json:"management"`
+	Delivery       DeliveryBlock       `json:"delivery"`
+	Qualifications QualificationsBlock `json:"qualifications"`
+	Profile        string              `json:"profile"`
+	Footnote       string              `json:"footnote"`
 }
 
 type CareerItem struct {

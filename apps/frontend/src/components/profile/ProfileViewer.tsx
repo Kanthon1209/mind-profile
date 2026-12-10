@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { BusinessSlide } from "@/components/dimensions/BusinessSlide";
 import { EquipmentSlide } from "@/components/dimensions/EquipmentSlide";
@@ -10,6 +10,11 @@ import { CreateCustomerPortraitPill } from "@/components/profile/CreateCustomerP
 import { CustomerBasicInfoOverlay } from "@/components/profile/CustomerBasicInfoOverlay";
 import { CustomerSelectFloating } from "@/components/profile/CustomerSelectFloating";
 import { DimensionEditOverlay } from "@/components/profile/DimensionEditOverlay";
+import {
+  InlineEditProvider,
+  SaveChangesRail,
+  useInlineEdit,
+} from "@/components/profile/InlineEditContext";
 import { PortraitStackProvider } from "@/components/profile/PortraitStackContext";
 import {
   PORTRAIT_DIMENSION_ORDER,
@@ -22,15 +27,17 @@ export function ProfileViewer({
 }: {
   profile: CustomerProfileResponse;
 }) {
-  const [profile, setProfile] = useState(initialProfile);
+  return (
+    <InlineEditProvider initial={initialProfile}>
+      <PortraitBody />
+    </InlineEditProvider>
+  );
+}
+
+function PortraitBody() {
+  const { draft, adopt } = useInlineEdit();
   const [editing, setEditing] = useState<PortraitDimensionKey | null>(null);
   const [editingBasicInfo, setEditingBasicInfo] = useState(false);
-
-  useEffect(() => {
-    setProfile(initialProfile);
-    setEditing(null);
-    setEditingBasicInfo(false);
-  }, [initialProfile]);
 
   return (
     <PortraitStackProvider>
@@ -44,7 +51,7 @@ export function ProfileViewer({
               className="relative flex w-full shrink-0 justify-center"
             >
               <div className="relative w-full max-w-7xl shrink-0">
-                {renderSlide(key, profile, () => setEditingBasicInfo(true))}
+                {renderSlide(key, draft, () => setEditingBasicInfo(true))}
                 <button
                   type="button"
                   onClick={() => setEditing(key)}
@@ -58,20 +65,22 @@ export function ProfileViewer({
         </main>
       </div>
 
+      <SaveChangesRail hidden={editing !== null || editingBasicInfo} />
+
       {editingBasicInfo ? (
         <CustomerBasicInfoOverlay
-          profile={profile}
+          profile={draft}
           onClose={() => setEditingBasicInfo(false)}
-          onSaved={setProfile}
+          onSaved={adopt}
         />
       ) : null}
 
       {editing ? (
         <DimensionEditOverlay
           dimension={editing}
-          profile={profile}
+          profile={draft}
           onClose={() => setEditing(null)}
-          onSaved={setProfile}
+          onSaved={adopt}
         />
       ) : null}
     </PortraitStackProvider>
@@ -83,12 +92,11 @@ function renderSlide(
   profile: CustomerProfileResponse,
   onEditBasicInfo: () => void,
 ) {
-  const { dimensions, hospitalName } = profile;
+  const { dimensions } = profile;
   switch (key) {
     case "personnel":
       return (
         <PersonnelSlide
-          hospitalName={hospitalName}
           data={dimensions.personnel}
           overlay={
             <div className="flex flex-col items-start gap-2">
@@ -110,14 +118,12 @@ function renderSlide(
       );
     case "business":
       return (
-        <BusinessSlide hospitalName={hospitalName} data={dimensions.business} />
+        <BusinessSlide data={dimensions.business} />
       );
     case "equipment":
-      return (
-        <EquipmentSlide hospitalName={hospitalName} data={dimensions.equipment} />
-      );
+      return <EquipmentSlide data={dimensions.equipment} />;
     case "tat":
-      return <TATSlide hospitalName={hospitalName} data={dimensions.tat} />;
+      return <TATSlide data={dimensions.tat} />;
     default:
       return null;
   }

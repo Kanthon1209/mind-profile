@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { Edit } from "@/components/profile/EditableText";
 import { SlideCanvas } from "@/components/profile/SlideCanvas";
 import { SlideHeader } from "@/components/profile/SlideHeader";
 import { SummaryBar } from "@/components/profile/SummaryBar";
@@ -8,11 +9,9 @@ import type { PersonnelDimension } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export function PersonnelSlide({
-  hospitalName,
   data,
   overlay,
 }: {
-  hospitalName: string;
   data: PersonnelDimension;
   overlay?: ReactNode;
 }) {
@@ -20,9 +19,9 @@ export function PersonnelSlide({
     <SlideCanvas>
       <div className="relative flex h-full min-h-0 flex-col">
         <SlideHeader
-          hospitalName={hospitalName}
-          title={data.title}
-          badge={data.badge}
+          hospitalName={<Edit path="hospitalName" />}
+          title={<Edit path="dimensions.personnel.title" />}
+          badge={<Edit path="dimensions.personnel.badge" tone="inverse" />}
         />
         <div className="min-h-0 flex-1 px-6 pb-14 pt-2">
           <div className="relative mx-auto w-full max-w-4xl">
@@ -32,25 +31,25 @@ export function PersonnelSlide({
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-lg font-bold text-slate-900">
-                      {data.director.name}
+                      <Edit path="dimensions.personnel.director.name" />
                     </h3>
                     <span className="text-sm font-semibold text-[#c8102e]">
-                      {data.director.role}
+                      <Edit path="dimensions.personnel.director.role" />
                     </span>
-                    {data.director.tags.map((tag) => (
+                    {data.director.tags.map((_, index) => (
                       <span
-                        key={tag}
+                        key={index}
                         className="rounded-full bg-red-50 px-2 py-0.5 text-xs text-[#c8102e]"
                       >
-                        {tag}
+                        <Edit path={`dimensions.personnel.director.tags.${index}`} />
                       </span>
                     ))}
                   </div>
                   <p className="mt-1 text-sm font-semibold text-slate-800">
-                    {data.director.headline}
+                    <Edit path="dimensions.personnel.director.headline" />
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    {data.director.description}
+                    <Edit path="dimensions.personnel.director.description" />
                   </p>
                 </div>
               </div>
@@ -65,49 +64,56 @@ export function PersonnelSlide({
                 </div>
               ) : null}
               <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-              {data.leaders.map((leader) => {
-                const theme = themeMap[leader.theme];
-                return (
-                  <div
-                    key={leader.name}
-                    className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
-                  >
-                    <div className={cn("mb-2 h-1 rounded-full", theme.bar)} />
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="font-bold text-slate-900">{leader.name}</h4>
-                      <span className={cn("text-xs font-semibold", theme.text)}>
-                        {leader.role}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs font-semibold text-slate-800">
-                      {leader.headline}
-                    </p>
-                    <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
-                      {leader.description}
-                    </p>
-                    <div className="mt-2 flex flex-wrap gap-1">
-                      {leader.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className={cn(
-                            "rounded-full px-2 py-0.5 text-[10px]",
-                            theme.badge,
-                          )}
-                        >
-                          {tag}
+                {data.leaders.map((leader, index) => {
+                  const theme = themeMap[leader.theme];
+                  const base = `dimensions.personnel.leaders.${index}`;
+                  return (
+                    <div
+                      key={index}
+                      className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
+                    >
+                      <div className={cn("mb-2 h-1 rounded-full", theme.bar)} />
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h4 className="font-bold text-slate-900">
+                          <Edit path={`${base}.name`} />
+                        </h4>
+                        <span className={cn("text-xs font-semibold", theme.text)}>
+                          <Edit path={`${base}.role`} />
                         </span>
-                      ))}
+                      </div>
+                      <p className="mt-1 text-xs font-semibold text-slate-800">
+                        <Edit path={`${base}.headline`} />
+                      </p>
+                      <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
+                        <Edit path={`${base}.description`} />
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-1">
+                        {leader.tags.map((_, tagIndex) => (
+                          <span
+                            key={tagIndex}
+                            className={cn(
+                              "rounded-full px-2 py-0.5 text-[10px]",
+                              theme.badge,
+                            )}
+                          >
+                            <Edit path={`${base}.tags.${tagIndex}`} />
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-              );
-            })}
+                  );
+                })}
               </div>
             </div>
           </div>
         </div>
         <SummaryBar>
-          <p>{data.coordination}</p>
-          <p className="mt-1 text-[10px] text-slate-400">{data.footnote}</p>
+          <p>
+            <Edit path="dimensions.personnel.coordination" />
+          </p>
+          <p className="mt-1 text-[10px] text-slate-400">
+            <Edit path="dimensions.personnel.footnote" />
+          </p>
         </SummaryBar>
       </div>
     </SlideCanvas>
