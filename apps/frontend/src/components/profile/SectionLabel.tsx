@@ -1,9 +1,11 @@
+import type { ReactNode } from "react";
+
 export function SectionLabel({
   index,
   title,
 }: {
-  index: string;
-  title: string;
+  index: ReactNode;
+  title: ReactNode;
 }) {
   return (
     <div className="mb-2 flex items-center gap-2">
