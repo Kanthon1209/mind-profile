@@ -14,7 +14,7 @@ export default async function CustomerProfilePage({
 
   try {
     const profile = await getCustomerProfile(id);
-    return <ProfileViewer profile={profile} />;
+    return <ProfileViewer profile={profile} key={profile.id} />;
   } catch {
     notFound();
   }

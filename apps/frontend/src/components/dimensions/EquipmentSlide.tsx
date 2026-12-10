@@ -17,12 +17,13 @@ export function EquipmentSlide({
 
   return (
     <SlideCanvas>
-      <SlideHeader
-        hospitalName={hospitalName}
-        title={data.title}
-        badge={data.badge}
-      />
-      <div className="px-4 pt-2">
+      <div className="relative flex h-full min-h-0 flex-col">
+        <SlideHeader
+          hospitalName={hospitalName}
+          title={data.title}
+          badge={data.badge}
+        />
+        <div className="shrink-0 px-4 pt-2">
         <div className="grid grid-cols-6 gap-2">
           {data.summary.map((item) => {
             const theme = themeMap[item.theme];
@@ -42,8 +43,8 @@ export function EquipmentSlide({
           })}
           <ActivationCard data={data.activation} />
         </div>
-      </div>
-      <div className="grid h-[calc(100%-11rem)] grid-cols-12 gap-3 px-4 pb-14 pt-3">
+        </div>
+        <div className="min-h-0 flex-1 grid grid-cols-12 gap-3 px-4 pb-14 pt-3">
         <div className="col-span-7 rounded-lg border border-slate-200 p-3 shadow-sm">
           <SectionLabel index="01" title="设备构成与主要型号" />
           <div className="space-y-2">
@@ -110,10 +111,11 @@ export function EquipmentSlide({
           </div>
         </div>
       </div>
-      <SummaryBar>
-        <p>{data.profile}</p>
-        <p className="mt-1 text-[10px] text-slate-400">{data.footnote}</p>
-      </SummaryBar>
+        <SummaryBar>
+          <p>{data.profile}</p>
+          <p className="mt-1 text-[10px] text-slate-400">{data.footnote}</p>
+        </SummaryBar>
+      </div>
     </SlideCanvas>
   );
 }

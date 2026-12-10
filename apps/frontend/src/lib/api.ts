@@ -18,9 +18,16 @@ async function parseJson<T>(res: Response): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+function customersApiUrl(): string {
+  if (typeof window !== "undefined") {
+    return "/api/v1/customers";
+  }
+  return `${backendBase}/api/v1/customers`;
+}
+
 export async function listCustomers(): Promise<CustomerListItem[]> {
   const data = await parseJson<{ customers: CustomerListItem[] }>(
-    await fetch(`${backendBase}/api/v1/customers`, { cache: "no-store" }),
+    await fetch(customersApiUrl(), { cache: "no-store" }),
   );
   return data.customers;
 }
