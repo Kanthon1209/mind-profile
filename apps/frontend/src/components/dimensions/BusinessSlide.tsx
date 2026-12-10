@@ -16,12 +16,13 @@ export function BusinessSlide({
 
   return (
     <SlideCanvas>
-      <SlideHeader
-        hospitalName={hospitalName}
-        title={data.title}
-        badge={data.badge}
-      />
-      <div className="grid h-[calc(100%-4.5rem)] grid-cols-12 gap-3 px-4 pb-3 pt-2">
+      <div className="relative flex h-full min-h-0 flex-col">
+        <SlideHeader
+          hospitalName={hospitalName}
+          title={data.title}
+          badge={data.badge}
+        />
+        <div className="min-h-0 flex-1 grid grid-cols-12 gap-3 px-4 pb-3 pt-2">
         <div className="col-span-4 rounded-lg border border-slate-200 p-3 shadow-sm">
           <SectionLabel index="01" title="年度业务体量" />
           <p className="mb-2 text-[10px] text-slate-500">
@@ -129,6 +130,7 @@ export function BusinessSlide({
           <p className="text-[10px] leading-relaxed text-slate-600">
             {data.competitors.focus}
           </p>
+        </div>
         </div>
       </div>
     </SlideCanvas>

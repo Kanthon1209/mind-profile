@@ -15,12 +15,13 @@ export function TATSlide({
 }) {
   return (
     <SlideCanvas>
-      <SlideHeader
-        hospitalName={hospitalName}
-        title={data.title}
-        badge={data.badge}
-      />
-      <div className="px-4 pt-2">
+      <div className="relative flex h-full min-h-0 flex-col">
+        <SlideHeader
+          hospitalName={hospitalName}
+          title={data.title}
+          badge={data.badge}
+        />
+        <div className="shrink-0 px-4 pt-2">
         <div className="rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
           <SectionLabel index="01" title="当前问题" />
           <p className="text-sm font-bold text-[#c8102e]">{data.problem.headline}</p>
@@ -36,8 +37,8 @@ export function TATSlide({
             ))}
           </div>
         </div>
-      </div>
-      <div className="grid h-[calc(100%-12.5rem)] grid-cols-3 gap-3 px-4 pb-14 pt-2">
+        </div>
+        <div className="min-h-0 flex-1 grid grid-cols-3 gap-3 px-4 pb-14 pt-2">
         <ul className="space-y-2 rounded-lg border border-slate-200 p-3 shadow-sm">
           <SectionLabel index="02" title="原因研判" />
           {data.causes.map((cause) => {
@@ -108,10 +109,11 @@ export function TATSlide({
           })}
         </ul>
       </div>
-      <SummaryBar>
-        <p>{data.path}</p>
-        <p className="mt-1 text-[10px] text-slate-400">{data.footnote}</p>
-      </SummaryBar>
+        <SummaryBar>
+          <p>{data.path}</p>
+          <p className="mt-1 text-[10px] text-slate-400">{data.footnote}</p>
+        </SummaryBar>
+      </div>
     </SlideCanvas>
   );
 }
