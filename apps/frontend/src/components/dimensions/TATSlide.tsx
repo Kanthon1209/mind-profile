@@ -3,11 +3,14 @@ import { SectionLabel } from "@/components/profile/SectionLabel";
 import { SlideCanvas } from "@/components/profile/SlideCanvas";
 import { SlideHeader } from "@/components/profile/SlideHeader";
 import { SummaryBar } from "@/components/profile/SummaryBar";
+import { getTatProblems } from "@/lib/profileText";
 import { themeMap } from "@/lib/theme";
 import type { TATDimension } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export function TATSlide({ data }: { data: TATDimension }) {
+  const problems = getTatProblems(data);
+
   return (
     <SlideCanvas>
       <div className="relative flex h-full min-h-0 flex-col">
@@ -22,20 +25,32 @@ export function TATSlide({ data }: { data: TATDimension }) {
               index={<Edit path="dimensions.tat.labels.problemIndex" />}
               title={<Edit path="dimensions.tat.labels.problemTitle" />}
             />
-            <p className="text-sm font-bold text-[#c8102e]">
-              <Edit path="dimensions.tat.problem.headline" />
-            </p>
-            <p className="mt-1 text-[11px] text-slate-600">
-              <Edit path="dimensions.tat.problem.detail" />
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {data.problem.tags.map((_, index) => (
-                <span
+            <div className="mt-1 flex gap-3 overflow-x-auto pb-1">
+              {problems.map((problem, index) => (
+                <div
                   key={index}
-                  className="rounded-full bg-red-50 px-2 py-0.5 text-[10px] text-[#c8102e]"
+                  className="min-w-[220px] flex-1 rounded-md border border-slate-100 bg-slate-50/60 p-2"
+                  data-testid={`tat-problem-${index}`}
                 >
-                  <Edit path={`dimensions.tat.problem.tags.${index}`} />
-                </span>
+                  <p className="text-sm font-bold text-[#c8102e]">
+                    <Edit path={`dimensions.tat.problems.${index}.headline`} />
+                  </p>
+                  <p className="mt-1 text-[11px] text-slate-600">
+                    <Edit path={`dimensions.tat.problems.${index}.detail`} />
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {problem.tags.map((_, tagIndex) => (
+                      <span
+                        key={tagIndex}
+                        className="rounded-full bg-red-50 px-2 py-0.5 text-[10px] text-[#c8102e]"
+                      >
+                        <Edit
+                          path={`dimensions.tat.problems.${index}.tags.${tagIndex}`}
+                        />
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </div>

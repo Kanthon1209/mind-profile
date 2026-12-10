@@ -152,14 +152,19 @@ export interface TATLabels {
   progressTitle: string;
 }
 
+export interface TATProblem {
+  headline: string;
+  detail: string;
+  tags: string[];
+}
+
 export interface TATDimension {
   title: string;
   badge: string;
-  problem: {
-    headline: string;
-    detail: string;
-    tags: string[];
-  };
+  /** First problem; kept for older profiles and mirrored from problems[0]. */
+  problem: TATProblem;
+  /** All problems. Absent on older profiles; normalize lifts `problem` into this. */
+  problems?: TATProblem[];
   causes: TATCause[];
   coreConflict: string;
   measures: TATMeasure[];

@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { countLeafDiffs, normalizeProfile, setByPath } from "./profileText.ts";
+import {
+  countLeafDiffs,
+  getTatProblems,
+  normalizeProfile,
+  setByPath,
+  setProfilePath,
+  withTatProblems,
+} from "./profileText.ts";
 import type { CustomerProfileResponse } from "./types.ts";
 
 function sample(): CustomerProfileResponse {
@@ -47,7 +54,7 @@ function sample(): CustomerProfileResponse {
       tat: {
         title: "TAT",
         badge: "目标",
-        problem: { headline: "", detail: "", tags: [] },
+        problem: { headline: "旧单条问题", detail: "旧说明", tags: ["旧标签"] },
         causes: [],
         coreConflict: "",
         measures: [],
@@ -92,4 +99,38 @@ test("explicit empty location suffix is kept", () => {
   profile.dimensions.equipment.locations[0].suffix = "";
   const normalized = normalizeProfile(profile);
   assert.equal(normalized.dimensions.equipment.locations[0].suffix, "");
+});
+
+test("legacy single problem lifts into problems array", () => {
+  const normalized = normalizeProfile(sample());
+  assert.equal(normalized.dimensions.tat.problem.headline, "旧单条问题");
+  assert.equal(getTatProblems(normalized.dimensions.tat).length, 1);
+  assert.equal(normalized.dimensions.tat.problems?.[0]?.headline, "旧单条问题");
+  assert.deepEqual(normalized.dimensions.tat.problems?.[0]?.tags, ["旧标签"]);
+});
+
+test("multiple problems keep problem mirrored as first", () => {
+  const profile = sample();
+  profile.dimensions.tat = withTatProblems(profile.dimensions.tat, [
+    { headline: "问题一", detail: "说明一", tags: ["A"] },
+    { headline: "问题二", detail: "说明二", tags: ["B"] },
+  ]);
+  const normalized = normalizeProfile(profile);
+  assert.equal(getTatProblems(normalized.dimensions.tat).length, 2);
+  assert.equal(normalized.dimensions.tat.problem.headline, "问题一");
+  assert.equal(normalized.dimensions.tat.problems?.[1]?.headline, "问题二");
+});
+
+test("setProfilePath syncs problem when editing problems[0]", () => {
+  const base = normalizeProfile(sample());
+  const next = setProfilePath(base, "dimensions.tat.problems.0.headline", "新标题");
+  assert.equal(next.dimensions.tat.problems?.[0]?.headline, "新标题");
+  assert.equal(next.dimensions.tat.problem.headline, "新标题");
+});
+
+test("setProfilePath syncs problems[0] when editing legacy problem", () => {
+  const base = normalizeProfile(sample());
+  const next = setProfilePath(base, "dimensions.tat.problem.headline", "遗留路径编辑");
+  assert.equal(next.dimensions.tat.problem.headline, "遗留路径编辑");
+  assert.equal(next.dimensions.tat.problems?.[0]?.headline, "遗留路径编辑");
 });

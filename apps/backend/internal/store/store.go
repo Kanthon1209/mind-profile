@@ -128,6 +128,7 @@ func (s *Store) GetProfile(ctx context.Context, customerID string) (types.Custom
 	if err := json.Unmarshal([]byte(jsonPayload), &profile); err != nil {
 		return types.CustomerProfileResponse{}, err
 	}
+	profile.Dimensions.TAT.SyncProblems()
 	return profile, nil
 }
 
@@ -192,6 +193,7 @@ func (s *Store) UpdateProfile(ctx context.Context, customerID string, profile ty
 	if !exists {
 		return SaveResult{}, ErrNotFound
 	}
+	profile.Dimensions.TAT.SyncProblems()
 	now := time.Now().UTC()
 	payload, err := json.Marshal(profile)
 	if err != nil {
@@ -214,6 +216,7 @@ func (s *Store) UpdateProfile(ctx context.Context, customerID string, profile ty
 }
 
 func (s *Store) insertCustomer(ctx context.Context, profile types.CustomerProfileResponse) (SaveResult, error) {
+	profile.Dimensions.TAT.SyncProblems()
 	now := time.Now().UTC()
 	payload, err := json.Marshal(profile)
 	if err != nil {

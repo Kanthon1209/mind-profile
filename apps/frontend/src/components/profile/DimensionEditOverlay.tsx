@@ -9,6 +9,7 @@ import { PersonnelDimensionForm } from "@/components/customers/edit/PersonnelDim
 import { TATDimensionForm } from "@/components/customers/edit/TATDimensionForm";
 import { Button } from "@/components/ui/button";
 import { updateCustomerProfile } from "@/lib/api";
+import { normalizeProfile } from "@/lib/profileText";
 import type {
   CustomerProfileResponse,
   Dimensions,
@@ -34,12 +35,12 @@ export function DimensionEditOverlay({
   onClose: () => void;
   onSaved: (profile: CustomerProfileResponse) => void;
 }) {
-  const [draft, setDraft] = useState(profile);
+  const [draft, setDraft] = useState(() => normalizeProfile(profile));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    setDraft(profile);
+    setDraft(normalizeProfile(profile));
     setError(null);
   }, [profile, dimension]);
 
