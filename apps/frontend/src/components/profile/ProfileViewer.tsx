@@ -6,10 +6,8 @@ import { BusinessSlide } from "@/components/dimensions/BusinessSlide";
 import { EquipmentSlide } from "@/components/dimensions/EquipmentSlide";
 import { PersonnelSlide } from "@/components/dimensions/PersonnelSlide";
 import { TATSlide } from "@/components/dimensions/TATSlide";
-import { CreateCustomerPortraitPill } from "@/components/profile/CreateCustomerPortraitOverlay";
-import { CustomerBasicInfoOverlay } from "@/components/profile/CustomerBasicInfoOverlay";
-import { CustomerSelectFloating } from "@/components/profile/CustomerSelectFloating";
 import { DimensionEditOverlay } from "@/components/profile/DimensionEditOverlay";
+import { FloatingCustomerPanel } from "@/components/profile/FloatingCustomerPanel";
 import { PortraitStackProvider } from "@/components/profile/PortraitStackContext";
 import {
   PORTRAIT_DIMENSION_ORDER,
@@ -24,17 +22,20 @@ export function ProfileViewer({
 }) {
   const [profile, setProfile] = useState(initialProfile);
   const [editing, setEditing] = useState<PortraitDimensionKey | null>(null);
-  const [editingBasicInfo, setEditingBasicInfo] = useState(false);
 
   useEffect(() => {
     setProfile(initialProfile);
     setEditing(null);
-    setEditingBasicInfo(false);
   }, [initialProfile]);
 
   return (
     <PortraitStackProvider>
       <div className="min-h-screen bg-slate-100">
+        <FloatingCustomerPanel
+          currentId={profile.id}
+          currentName={profile.name}
+          currentHospital={profile.hospitalName}
+        />
         <main className="flex w-full flex-col">
           {PORTRAIT_DIMENSION_ORDER.map((key) => (
             <section
@@ -44,7 +45,7 @@ export function ProfileViewer({
               className="relative flex w-full shrink-0 justify-center"
             >
               <div className="relative w-full max-w-7xl shrink-0">
-                {renderSlide(key, profile, () => setEditingBasicInfo(true))}
+                {renderSlide(key, profile)}
                 <button
                   type="button"
                   onClick={() => setEditing(key)}
@@ -57,14 +58,6 @@ export function ProfileViewer({
           ))}
         </main>
       </div>
-
-      {editingBasicInfo ? (
-        <CustomerBasicInfoOverlay
-          profile={profile}
-          onClose={() => setEditingBasicInfo(false)}
-          onSaved={setProfile}
-        />
-      ) : null}
 
       {editing ? (
         <DimensionEditOverlay
@@ -81,7 +74,6 @@ export function ProfileViewer({
 function renderSlide(
   key: PortraitDimensionKey,
   profile: CustomerProfileResponse,
-  onEditBasicInfo: () => void,
 ) {
   const { dimensions, hospitalName } = profile;
   switch (key) {
@@ -90,22 +82,6 @@ function renderSlide(
         <PersonnelSlide
           hospitalName={hospitalName}
           data={dimensions.personnel}
-          overlay={
-            <div className="flex flex-col items-start gap-2">
-              <CustomerSelectFloating
-                key={profile.id + profile.name}
-                currentId={profile.id}
-              />
-              <button
-                type="button"
-                onClick={onEditBasicInfo}
-                className="whitespace-nowrap rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-medium text-slate-800 shadow-sm transition hover:bg-slate-50"
-              >
-                编辑名称
-              </button>
-              <CreateCustomerPortraitPill />
-            </div>
-          }
         />
       );
     case "business":
