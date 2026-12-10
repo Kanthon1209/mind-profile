@@ -2,7 +2,9 @@ import type {
   BusinessLabels,
   CustomerProfileResponse,
   EquipmentLabels,
+  TATDimension,
   TATLabels,
+  TATProblem,
 } from "./types";
 
 export const BUSINESS_LABEL_DEFAULTS: BusinessLabels = {
@@ -42,8 +44,75 @@ export const TAT_LABEL_DEFAULTS: TATLabels = {
 
 export const LOCATION_SUFFIX_DEFAULT = "台";
 
+export const EMPTY_TAT_PROBLEM: TATProblem = {
+  headline: "",
+  detail: "",
+  tags: [],
+};
+
 function asArray<T>(value: T[] | null | undefined): T[] {
   return Array.isArray(value) ? value : [];
+}
+
+function normalizeProblem(input: TATProblem | null | undefined): TATProblem {
+  return {
+    headline: input?.headline ?? "",
+    detail: input?.detail ?? "",
+    tags: asArray(input?.tags),
+  };
+}
+
+/**
+ * Resolve the problems list for display/edit.
+ * Older profiles only have `problem`; treat that as the sole item.
+ */
+export function getTatProblems(tat: TATDimension): TATProblem[] {
+  if (Array.isArray(tat.problems) && tat.problems.length > 0) {
+    return tat.problems.map(normalizeProblem);
+  }
+  return [normalizeProblem(tat.problem)];
+}
+
+/** Write problems and keep legacy `problem` mirrored as the first item. */
+export function withTatProblems(
+  tat: TATDimension,
+  problems: TATProblem[],
+): TATDimension {
+  const next = (problems.length > 0 ? problems : [EMPTY_TAT_PROBLEM]).map(
+    normalizeProblem,
+  );
+  return {
+    ...tat,
+    problems: next,
+    problem: next[0] ?? { ...EMPTY_TAT_PROBLEM },
+  };
+}
+
+/**
+ * Keep `problem` and `problems` aligned.
+ * - On load / after edits to `problems.*`: `problems` is source of truth.
+ * - After an edit to legacy `problem.*`: copy into `problems[0]`.
+ */
+export function syncTatProblems(
+  tat: TATDimension,
+  editedPath?: string,
+): TATDimension {
+  const touchesLegacyProblem =
+    typeof editedPath === "string" &&
+    (editedPath === "dimensions.tat.problem" ||
+      editedPath.startsWith("dimensions.tat.problem."));
+
+  if (touchesLegacyProblem) {
+    const problems = getTatProblems(tat);
+    problems[0] = normalizeProblem(tat.problem);
+    return withTatProblems(tat, problems);
+  }
+
+  if (Array.isArray(tat.problems) && tat.problems.length > 0) {
+    return withTatProblems(tat, tat.problems);
+  }
+
+  return withTatProblems(tat, [normalizeProblem(tat.problem)]);
 }
 
 /** Fill section headings that older profiles omit, without dropping stored text. */
@@ -77,7 +146,7 @@ export function normalizeProfile(input: CustomerProfileResponse): CustomerProfil
   }));
   equipment.labels = { ...EQUIPMENT_LABEL_DEFAULTS, ...equipment.labels };
 
-  tat.problem.tags = asArray(tat.problem?.tags);
+  Object.assign(tat, syncTatProblems(tat));
   tat.causes = asArray(tat.causes);
   tat.measures = asArray(tat.measures);
   tat.progress = asArray(tat.progress);
@@ -110,6 +179,26 @@ export function setByPath<T>(root: T, path: string, value: unknown): T {
   }
   cursor[parts[parts.length - 1]] = value;
   return clone;
+}
+
+/**
+ * Update a leaf and keep TAT problem / problems mirrored when either side changes.
+ */
+export function setProfilePath(
+  root: CustomerProfileResponse,
+  path: string,
+  value: unknown,
+): CustomerProfileResponse {
+  const next = setByPath(root, path, value);
+  if (
+    path === "dimensions.tat.problem" ||
+    path.startsWith("dimensions.tat.problem.") ||
+    path === "dimensions.tat.problems" ||
+    path.startsWith("dimensions.tat.problems.")
+  ) {
+    next.dimensions.tat = syncTatProblems(next.dimensions.tat, path);
+  }
+  return next;
 }
 
 export function countLeafDiffs(a: unknown, b: unknown): number {

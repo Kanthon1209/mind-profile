@@ -162,6 +162,7 @@ type TATDimension struct {
 	Title        string        `json:"title"`
 	Badge        string        `json:"badge"`
 	Problem      TATProblem    `json:"problem"`
+	Problems     []TATProblem  `json:"problems,omitempty"`
 	Causes       []TATCause    `json:"causes"`
 	CoreConflict string        `json:"coreConflict"`
 	Measures     []TATMeasure  `json:"measures"`
@@ -169,6 +170,24 @@ type TATDimension struct {
 	Path         string        `json:"path"`
 	Footnote     string        `json:"footnote"`
 	Labels       TATLabels     `json:"labels,omitempty"`
+}
+
+// SyncProblems keeps legacy Problem mirrored with Problems[0].
+// Older JSON only has Problem; newer payloads may send Problems.
+func (t *TATDimension) SyncProblems() {
+	if len(t.Problems) > 0 {
+		for i := range t.Problems {
+			if t.Problems[i].Tags == nil {
+				t.Problems[i].Tags = []string{}
+			}
+		}
+		t.Problem = t.Problems[0]
+		return
+	}
+	if t.Problem.Tags == nil {
+		t.Problem.Tags = []string{}
+	}
+	t.Problems = []TATProblem{t.Problem}
 }
 
 type TATLabels struct {

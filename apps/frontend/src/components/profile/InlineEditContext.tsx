@@ -13,7 +13,7 @@ import {
 } from "react";
 
 import { updateCustomerProfile } from "@/lib/api";
-import { countLeafDiffs, normalizeProfile, setByPath } from "@/lib/profileText";
+import { countLeafDiffs, normalizeProfile, setProfilePath } from "@/lib/profileText";
 import type { CustomerProfileResponse } from "@/lib/types";
 
 type InlineEditContextValue = {
@@ -65,7 +65,7 @@ export function InlineEditProvider({
   }, [initial, adopt]);
 
   const updatePath = useCallback((path: string, value: unknown) => {
-    const next = setByPath(draftRef.current, path, value);
+    const next = setProfilePath(draftRef.current, path, value);
     draftRef.current = next;
     setDraft(next);
   }, []);

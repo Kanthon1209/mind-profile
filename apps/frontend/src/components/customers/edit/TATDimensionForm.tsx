@@ -10,6 +10,7 @@ import {
   TextField,
   ThemeSelect,
 } from "@/components/customers/edit/FormPrimitives";
+import { EMPTY_TAT_PROBLEM, getTatProblems, withTatProblems } from "@/lib/profileText";
 import type { TATDimension } from "@/lib/types";
 
 export function TATDimensionForm({
@@ -19,6 +20,8 @@ export function TATDimensionForm({
   value: TATDimension;
   onChange: (v: TATDimension) => void;
 }) {
+  const problems = getTatProblems(value);
+
   return (
     <div className="space-y-4">
       <div className="grid gap-3 md:grid-cols-2">
@@ -27,25 +30,54 @@ export function TATDimensionForm({
       </div>
 
       <FieldGroup title="当前问题">
-        <TextField
-          label="问题标题"
-          value={value.problem.headline}
-          onChange={(headline) =>
-            onChange({ ...value, problem: { ...value.problem, headline } })
-          }
-        />
-        <TextAreaField
-          label="问题说明"
-          value={value.problem.detail}
-          onChange={(detail) =>
-            onChange({ ...value, problem: { ...value.problem, detail } })
-          }
-        />
-        <TagsField
-          label="问题标签"
-          tags={value.problem.tags}
-          onChange={(tags) =>
-            onChange({ ...value, problem: { ...value.problem, tags } })
+        {problems.map((problem, i) => (
+          <RowCard
+            key={i}
+            title={`问题 ${i + 1}`}
+            onRemove={() => {
+              const next = problems.filter((_, j) => j !== i);
+              onChange(withTatProblems(value, next.length > 0 ? next : [{ ...EMPTY_TAT_PROBLEM }]));
+            }}
+          >
+            <div className="md:col-span-2">
+              <TextField
+                label="问题标题"
+                value={problem.headline}
+                onChange={(headline) => {
+                  const next = [...problems];
+                  next[i] = { ...problem, headline };
+                  onChange(withTatProblems(value, next));
+                }}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <TextAreaField
+                label="问题说明"
+                value={problem.detail}
+                onChange={(detail) => {
+                  const next = [...problems];
+                  next[i] = { ...problem, detail };
+                  onChange(withTatProblems(value, next));
+                }}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <TagsField
+                label="问题标签"
+                tags={problem.tags}
+                onChange={(tags) => {
+                  const next = [...problems];
+                  next[i] = { ...problem, tags };
+                  onChange(withTatProblems(value, next));
+                }}
+              />
+            </div>
+          </RowCard>
+        ))}
+        <AddRowButton
+          label="添加问题"
+          onClick={() =>
+            onChange(withTatProblems(value, [...problems, { ...EMPTY_TAT_PROBLEM }]))
           }
         />
       </FieldGroup>
