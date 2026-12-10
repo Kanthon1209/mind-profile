@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 import { SlideCanvas } from "@/components/profile/SlideCanvas";
 import { SectionLabel } from "@/components/profile/SectionLabel";
 import { SummaryBar } from "@/components/profile/SummaryBar";
@@ -10,19 +8,9 @@ import { cn } from "@/lib/utils";
 export function ManagerSlide({ data }: { data: ManagerDimension }) {
   return (
     <SlideCanvas>
-      <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-6 pb-3 pt-5">
-        <div>
-          <h2 className="text-2xl font-bold text-slate-900">{data.name}</h2>
-          <p className="mt-1 text-sm text-slate-500">{data.subtitle}</p>
-        </div>
-        <div className="relative h-24 w-20 overflow-hidden rounded-md border border-slate-200 shadow-sm">
-          <Image
-            src="/assets/image11.jpeg"
-            alt={data.name}
-            fill
-            className="object-cover object-top"
-          />
-        </div>
+      <div className="border-b border-slate-100 px-6 pb-3 pt-5">
+        <h2 className="text-2xl font-bold text-slate-900">{data.name}</h2>
+        <p className="mt-1 text-sm text-slate-500">{data.subtitle}</p>
       </div>
 
       <div className="space-y-3 px-4 pt-3">
