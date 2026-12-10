@@ -7,6 +7,7 @@ import { EquipmentSlide } from "@/components/dimensions/EquipmentSlide";
 import { ManagerSlide } from "@/components/dimensions/ManagerSlide";
 import { PersonnelSlide } from "@/components/dimensions/PersonnelSlide";
 import { TATSlide } from "@/components/dimensions/TATSlide";
+import { CustomerBasicInfoOverlay } from "@/components/profile/CustomerBasicInfoOverlay";
 import { CustomerSelectFloating } from "@/components/profile/CustomerSelectFloating";
 import { DimensionEditOverlay } from "@/components/profile/DimensionEditOverlay";
 import { PortraitStackProvider } from "@/components/profile/PortraitStackContext";
@@ -23,10 +24,12 @@ export function ProfileViewer({
 }) {
   const [profile, setProfile] = useState(initialProfile);
   const [editing, setEditing] = useState<PortraitDimensionKey | null>(null);
+  const [editingBasicInfo, setEditingBasicInfo] = useState(false);
 
   useEffect(() => {
     setProfile(initialProfile);
     setEditing(null);
+    setEditingBasicInfo(false);
   }, [initialProfile]);
 
   return (
@@ -40,7 +43,7 @@ export function ProfileViewer({
               aria-label={key}
               className="relative w-full shrink-0"
             >
-              {renderSlide(key, profile)}
+              {renderSlide(key, profile, () => setEditingBasicInfo(true))}
               <button
                 type="button"
                 onClick={() => setEditing(key)}
@@ -52,6 +55,14 @@ export function ProfileViewer({
           ))}
         </main>
       </div>
+
+      {editingBasicInfo ? (
+        <CustomerBasicInfoOverlay
+          profile={profile}
+          onClose={() => setEditingBasicInfo(false)}
+          onSaved={setProfile}
+        />
+      ) : null}
 
       {editing ? (
         <DimensionEditOverlay
@@ -68,6 +79,7 @@ export function ProfileViewer({
 function renderSlide(
   key: PortraitDimensionKey,
   profile: CustomerProfileResponse,
+  onEditBasicInfo: () => void,
 ) {
   const { dimensions, hospitalName } = profile;
   switch (key) {
@@ -76,7 +88,21 @@ function renderSlide(
         <PersonnelSlide
           hospitalName={hospitalName}
           data={dimensions.personnel}
-          overlay={<CustomerSelectFloating currentId={profile.id} />}
+          overlay={
+            <div className="flex flex-col items-start gap-2">
+              <CustomerSelectFloating
+                key={profile.id + profile.name}
+                currentId={profile.id}
+              />
+              <button
+                type="button"
+                onClick={onEditBasicInfo}
+                className="whitespace-nowrap rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-medium text-slate-800 shadow-sm transition hover:bg-slate-50"
+              >
+                编辑名称
+              </button>
+            </div>
+          }
         />
       );
     case "business":
